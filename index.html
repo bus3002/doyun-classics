@@ -1,0 +1,3032 @@
+<!doctype html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="only light">
+<meta name="theme-color" content="#F0D5A5">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<meta name="description" content="도윤이에게 남겨 주는 옛이야기와 세계 명작 — 읽어 주는 한국 전래·세계 명작·이솝 우화 동화책장">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="전래·명작 동화">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+<link rel="apple-touch-icon" sizes="180x180" href="icon-180.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hahmlet:wght@400;500&family=Jua&display=swap">
+<title>전래·명작 동화책장</title>
+<style>
+/*
+  own-look — 이 화면은 앱 페이지가 아니라 '아이 방의 작은 나무 그림책 진열장'이다.
+
+  후보 셋 (재질·색이 서로 다른 것):
+  1. 한여름 야외 수영장 — 파란 물빛과 흰 레인 라인, 붉은 초침 스톱워치 (젖은 재질, 푸른색)
+  2. 철제 사물함 줄 — 회색 강판 문과 놋쇠 자물쇠, 번호표 (단단한 금속, 회색)
+  3. 아이 방의 허니 톤 나무 그림책 진열장 — 등불 빛이 스며든 크림 벽과 둥근 나무 선반 위에 표지 앞면으로 세워 꽂은 그림책 (따뜻한 나무·크림·호박색)
+
+  고른 것: 3번. 아기 도윤이의 첫 그림책(표지 그림이 크림·앰버 수채화)을 꽂아 두고 꺼내 읽는 '동화책장'이라, 재질과 빛이 그림과 같은 나무 진열장이어야 이 화면에서만 나오는 느낌이 난다.
+  바탕색: 등불이 비치는 따뜻한 크림 벽(#FAE9C8 → #F0D5A5 → #DFB884). 흰 카드·크림 종이 위 카드 조합은 쓰지 않는다. 책이 서는 지면은 허니 오크 선반(#D9A25F → #8C5525).
+  배치: 벽 위 가운데에 Jua 제목 「도윤이 동화책장」. 그 아래 선반 위에 표지가 앞면 보기로 서 있고, 표지 아래 크림 띠에 제목과 '도윤이 이야기 · 첫 번째 책' 라벨이 인쇄된 것처럼 얹힌다. 오른쪽 옆에는 다음 책 자리를 점선 틀로 흐릿하게 비워 둔다. 선반 아래에는 작은 안내 문구.
+  독서 화면도 같은 벽과 나무의 연장이다. 그림이 벽을 가득 덮고, 아래에 크림 종이 띠(책 아래 여백)가 깔린다. 버튼은 모두 크림색 둥근 나무 이름표 모양이고, 글자는 Jua(제목·버튼)와 Hahmlet(본문·라벨)만 쓴다.
+  쪽 넘김: 화살표 버튼 대신, 손가락으로 끌면 진짜 종이 한 장이 접혀 말리며 넘어간다(Canvas Page Curl).
+  접힌 선(fold line)을 따라 현재 쪽이 반사되어 종이 뒷면(크림색 #FAF5EA + 은은한 거울 반전 그림)이 드러나고,
+  접힌 능선에는 하이라이트와 그늘이, 아래에 드러난 다음 쪽에는 접힘 그림자가 진다.
+*/
+
+  :root {
+    color-scheme: only light;          /* 안드로이드·삼성 인터넷 강제 다크모드에서도 밝은 책장 그대로 */
+    --ink: #4A2B10;
+    --ink-soft: #5B3A1B;
+    --ink-faint: #5E3F1F;
+    --cream: #FFF7E8;
+    --cream-2: #FBEED6;
+    --wall-hi: #FAE9C8;
+    --wall-mid: #F0D5A5;
+    --wall-low: #DFB884;
+    --wood-hi: #D9A25F;
+    --wood-mid: #B97B3F;
+    --wood-low: #8C5525;
+    --wood-dark: #6B3F19;
+    --amber: #9A5B22;
+    --amber-deep: #7A4318;
+    --amber-darkest: #8C4F1C;
+    --band-ink: #34200E;
+    --pill-bg: rgba(255, 248, 234, .94);
+    --pill-ink: #4A2D12;
+    --shadow: rgba(74, 40, 8, .32);
+  }
+  /* 기기 다크모드에서도 어두운 테마로 바뀌지 않는다 (아이 방의 등불 켜진 책장 한 가지 색만 쓴다) */
+
+  *, *::before, *::after { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
+  html { -webkit-text-size-adjust: 100%; color-scheme: only light; }
+  body {
+    min-height: 100svh;
+    background: linear-gradient(180deg, var(--wall-hi) 0%, var(--wall-mid) 46%, var(--wall-low) 100%);
+    color: var(--ink);
+    font-family: Pretendard, system-ui, -apple-system, sans-serif;
+    word-break: keep-all;
+    overflow-wrap: break-word;
+    overflow-x: hidden;
+    -webkit-tap-highlight-color: transparent;
+  }
+  [hidden] { display: none !important; }
+  button { font: inherit; color: inherit; }
+  button:focus-visible { outline: 3px solid var(--amber-deep); outline-offset: 3px; }
+
+  /* ---------- 책장 화면 ---------- */
+
+  .shelf-view {
+    position: relative;
+    min-height: 100svh;
+    display: flex;
+    flex-direction: column;
+    padding: clamp(18px, 4svh, 44px) clamp(12px, 3.5vw, 36px) calc(16px + env(safe-area-inset-bottom));
+    isolation: isolate;
+  }
+  .shelf-view::before {            /* 은은한 등불 빛 */
+    content: "";
+    position: absolute;
+    left: -10%; right: -10%; top: -12%;
+    height: 78%;
+    background: radial-gradient(46% 54% at 50% 12%, rgba(255, 243, 204, .95) 0%, rgba(255, 237, 188, .5) 46%, rgba(255, 236, 185, 0) 76%);
+    pointer-events: none;
+    z-index: -1;
+  }
+  .shelf-view::after {             /* 등불에 떠도는 먼지 같은 작은 빛 */
+    content: "";
+    position: absolute; inset: 0;
+    pointer-events: none;
+    z-index: -1;
+    background-image:
+      radial-gradient(circle at 16% 24%, rgba(255, 250, 226, .75) 0 2px, transparent 3.5px),
+      radial-gradient(circle at 82% 18%, rgba(255, 250, 226, .6) 0 2px, transparent 3.5px),
+      radial-gradient(circle at 68% 40%, rgba(255, 250, 226, .5) 0 1.5px, transparent 3px),
+      radial-gradient(circle at 26% 52%, rgba(255, 250, 226, .5) 0 1.5px, transparent 3px),
+      radial-gradient(circle at 89% 58%, rgba(255, 250, 226, .45) 0 1.5px, transparent 3px);
+  }
+
+  .shelf-head { text-align: center; }
+  .shelf-head h1 {
+    margin: 0;
+    font-family: Jua, sans-serif;
+    font-weight: 400;
+    font-size: clamp(30px, 5.2vw, 56px);
+    line-height: 1.15;
+    color: var(--ink);
+    text-shadow: 0 1px 0 rgba(255, 246, 224, .75);
+  }
+  .shelf-note {
+    margin: clamp(4px, .8svh, 10px) 0 0;
+    font-family: Hahmlet, serif;
+    font-size: clamp(13px, 1.5vw, 17px);
+    color: var(--ink-soft);
+  }
+
+  /* 주제 탭 (시리즈별로 책을 골라 보는 줄) */
+  .topic-tabs {
+    display: flex;
+    gap: 8px;
+    width: min(100%, 1040px);
+    margin: clamp(10px, 2svh, 18px) auto 0;
+    padding: 4px 2px 8px;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+  }
+  .topic-tabs::-webkit-scrollbar { display: none; }
+  .topic-tab {
+    flex: 0 0 auto;
+    min-height: 44px;
+    padding: 10px 16px;
+    border: 0;
+    border-radius: 999px;
+    background: rgba(255, 248, 234, .72);
+    color: var(--ink-soft);
+    font-family: Jua, sans-serif;
+    font-size: clamp(14px, 1.5vw, 17px);
+    line-height: 1.1;
+    white-space: nowrap;
+    cursor: pointer;
+    box-shadow: inset 0 0 0 1px rgba(160, 110, 55, .3), 0 2px 6px rgba(74, 40, 8, .1);
+    transition: background .2s ease, color .2s ease, transform .15s ease;
+  }
+  .topic-tab:active { transform: scale(.96); }
+  .topic-tab[aria-selected="true"] {
+    background: var(--amber-deep);
+    color: #FFF7E7;
+    box-shadow: 0 3px 10px rgba(74, 40, 8, .28);
+  }
+
+  .shelf-stage {
+    flex: 1 1 auto;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    padding-top: clamp(12px, 2.6svh, 28px);
+  }
+  .shelf-set {
+    width: min(100%, 1040px);
+    display: flex;
+    flex-direction: column;
+    gap: clamp(22px, 4.4svh, 44px);
+  }
+  .shelf-unit { display: flex; flex-direction: column; }
+  .shelf-row {
+    display: grid;
+    grid-template-columns: repeat(var(--cols, 2), minmax(0, 1fr));
+    align-items: end;
+    gap: clamp(12px, 2.4vw, 28px);
+    padding: 0 clamp(8px, 2.4vw, 28px);
+  }
+
+  /* 표지가 꽂힌 책 (누를 수 있음) — 서점식 앞표지 진열 */
+  .book-card {
+    position: relative;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: clamp(6px, 1vw, 10px);
+    padding: 0;
+    border: 0;
+    background: none;
+    text-align: left;
+    cursor: pointer;
+    border-radius: 12px;
+    transform-origin: 50% 100%;
+    transition: transform .24s ease;
+  }
+  .book-card:nth-child(odd) { transform: rotate(-1.1deg); }
+  .book-card:nth-child(even) { transform: rotate(1deg); }
+  .book-card:hover { transform: rotate(0deg) translateY(-6px); }
+  .book-card:active { transform: rotate(0deg) translateY(1px) scale(.985); transition-duration: .08s; }
+  .book-cover {
+    position: relative;
+    display: block;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    border-radius: 10px 14px 14px 10px;
+    border: 3px solid #F7E9D0;
+    overflow: hidden;
+    background: var(--cream-2);
+    box-shadow:
+      inset -5px 0 0 #F1E1C3,
+      inset -7px 0 0 #D9C29B,
+      0 14px 24px var(--shadow),
+      12px 10px 0 -4px rgba(110, 68, 28, .26);
+  }
+  .book-cover img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+    pointer-events: none;
+    user-select: none;
+    -webkit-user-drag: none;
+  }
+  .book-mark {
+    position: absolute;
+    right: 8px; top: 8px;
+    padding: 3px 9px;
+    border-radius: 999px;
+    background: rgba(255, 248, 234, .94);
+    color: #7A4318;
+    font-family: Hahmlet, serif;
+    font-size: clamp(10px, 1.1vw, 13px);
+    line-height: 1.3;
+    white-space: nowrap;
+    box-shadow: 0 2px 6px rgba(74, 40, 8, .22);
+  }
+  .book-badge {                    /* 터치북 같은 책 종류 표시 */
+    position: absolute;
+    left: 8px; top: 8px;
+    padding: 3px 9px;
+    border-radius: 999px;
+    background: rgba(154, 91, 34, .94);
+    color: #FFF7E7;
+    font-family: Jua, sans-serif;
+    font-size: clamp(10px, 1.1vw, 13px);
+    line-height: 1.3;
+    white-space: nowrap;
+    box-shadow: 0 2px 6px rgba(74, 40, 8, .28);
+  }
+  .book-caption {
+    display: flex;
+    flex-direction: column;
+    gap: 1px;
+    padding: 0 clamp(2px, .6vw, 6px);
+  }
+  .book-series {
+    font-family: Hahmlet, serif;
+    font-size: clamp(10px, 1.15vw, 13px);
+    line-height: 1.35;
+    color: #7A4A1E;
+  }
+  .book-title {
+    font-family: Jua, sans-serif;
+    font-size: clamp(15px, 2vw, 24px);
+    line-height: 1.25;
+    color: #4A2B10;
+    word-break: keep-all;
+  }
+
+  /* 다음 책을 기다리는 점선 자리 */
+  .ghost-card {
+    pointer-events: none;
+    cursor: default;
+    transform: rotate(1.2deg);
+  }
+  .ghost-card:hover, .ghost-card:active { transform: rotate(1.2deg); }
+  .ghost-frame {
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 3px;
+    padding: 4px;
+    border-radius: 10px 12px 12px 10px;
+    border: 2px dashed rgba(110, 72, 30, .45);
+    background: rgba(255, 246, 226, .2);
+    color: var(--ink-faint);
+    text-align: center;
+  }
+  .ghost-spark { font-size: clamp(12px, 1.5vw, 18px); line-height: 1; opacity: .75; }
+  .ghost-text {
+    font-family: Hahmlet, serif;
+    font-size: clamp(10px, 1.15vw, 14px);
+    line-height: 1.35;
+    word-break: keep-all;
+  }
+
+  /* 아직 책이 없는 주제 탭 */
+  .tab-empty {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin: clamp(30px, 9svh, 90px) auto 0;
+    padding: 0 16px;
+  }
+  .tab-empty-frame {
+    width: min(260px, 66vw);
+    aspect-ratio: 16 / 9;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 8px;
+    border-radius: 10px 12px 12px 10px;
+    border: 2px dashed rgba(110, 72, 30, .45);
+    background: rgba(255, 246, 226, .22);
+    color: var(--ink-soft);
+    font-family: Hahmlet, serif;
+    font-size: clamp(14px, 1.8vw, 18px);
+    text-align: center;
+  }
+
+  /* 허니 오크 선반 */
+  .shelf-plank {
+    position: relative;
+    z-index: 3;
+    width: 100%;
+    height: clamp(16px, 2.4svh, 26px);
+    margin-top: -3px;
+    border-radius: 6px 6px 10px 10px;
+    background:
+      repeating-linear-gradient(90deg, rgba(255, 224, 170, .10) 0 2px, transparent 2px 36px),
+      repeating-linear-gradient(90deg, rgba(90, 48, 12, .12) 0 1px, transparent 1px 13px),
+      linear-gradient(180deg, var(--wood-hi) 0%, var(--wood-mid) 45%, var(--wood-low) 100%);
+    box-shadow:
+      inset 0 2px 0 rgba(255, 235, 195, .65),
+      inset 0 -2px 0 rgba(70, 36, 8, .35),
+      0 14px 26px rgba(70, 36, 8, .38);
+  }
+  .shelf-plank::after {            /* 선반 앞면 두께 */
+    content: "";
+    position: absolute;
+    left: 0; right: 0; top: 100%;
+    height: clamp(8px, 1.4svh, 14px);
+    background: linear-gradient(180deg, var(--wood-low) 0%, var(--wood-dark) 100%);
+    border-radius: 0 0 10px 10px;
+    box-shadow: 0 10px 18px rgba(60, 30, 5, .35);
+  }
+
+  .shelf-hint {
+    margin: clamp(26px, 4.5svh, 44px) 0 0;
+    text-align: center;
+    font-family: Hahmlet, serif;
+    font-size: clamp(13px, 1.5vw, 16px);
+    color: var(--ink-soft);
+  }
+
+  /* ---------- 독서 화면 ---------- */
+
+  .reader-view {
+    position: relative;
+    height: 100svh;
+    min-height: 100svh;
+    overflow: hidden;
+    background: linear-gradient(180deg, var(--wall-hi) 0%, var(--wall-mid) 50%, var(--wall-low) 100%);
+  }
+  .stage {
+    position: relative;
+    height: 100%;
+  }
+
+  /* 가로(넓은 화면): 그림이 화면을 꽉 채운다.
+     쪽 넘김은 Canvas 위에 종이 접힘(Page Curl)을 실시간으로 그린다 — canvas 는 JS 가 .page-area 크기에 맞춰 덮는다. */
+  .page-area {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    background: #E6CDA4;
+    touch-action: none;
+    -webkit-user-select: none;
+    user-select: none;
+    -webkit-touch-callout: none;
+  }
+  .page-area::after {               /* 아주 옅은 가장자리 비네트 */
+    content: "";
+    position: absolute; inset: 0;
+    z-index: 2;
+    pointer-events: none;
+    box-shadow: inset 0 0 90px rgba(70, 40, 10, .16);
+  }
+  .page-layer {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    pointer-events: none;
+  }
+  .page-layer.base { z-index: 0; }
+  .page-img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+    z-index: 0;
+    display: block;
+    pointer-events: none;
+    user-select: none;
+    -webkit-user-drag: none;
+  }
+  /* 종이 넘김 캔버스 — 넘기는 동안에만 .page-area(가로에서는 본문 띠까지 덮는 화면 전체) 위에 겹쳐 그린다.
+     위쪽 바(topbar·안내)는 z-index 6 이라 캔버스(z-index 5)보다 위에 있어 그대로 눌린다. */
+  .curl-canvas {
+    position: absolute;
+    z-index: 5;
+    display: block;
+    pointer-events: none;
+  }
+  .flip-hint {
+    position: absolute;
+    left: 50%;
+    bottom: 30%;
+    transform: translateX(-50%);
+    z-index: 4;
+    padding: 8px 16px;
+    border-radius: 999px;
+    background: rgba(56, 32, 10, .76);
+    color: #FFF4DC;
+    font-family: Hahmlet, serif;
+    font-size: clamp(13px, 1.5vw, 16px);
+    white-space: nowrap;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity .35s ease;
+  }
+  .flip-hint.on { opacity: 1; }
+
+  /* 동물 터치 반응: 통통 바운스 + 둥실 말풍선 + 안내 뱃지 */
+  .page-img.touch-pop { animation: touchPop .58s cubic-bezier(.3, 1.5, .5, 1) both; }
+  @keyframes touchPop {
+    0% { transform: scale(.95); }
+    42% { transform: scale(1.06); }
+    68% { transform: scale(.985); }
+    100% { transform: scale(1); }
+  }
+  .page-img.touch-settle { animation: touchSettle .36s ease-out both; }
+  @keyframes touchSettle {
+    0% { opacity: .25; transform: scale(1.025); }
+    100% { opacity: 1; transform: scale(1); }
+  }
+  .speech-bubble {
+    position: absolute;
+    left: 50%;
+    top: 13%;
+    z-index: 4;
+    padding: clamp(8px, 1.1vw, 14px) clamp(18px, 2.4vw, 30px);
+    border-radius: 999px;
+    background: #FFFDF5;
+    color: #5A3010;
+    font-family: Jua, sans-serif;
+    font-size: clamp(22px, 3.2vw, 42px);
+    line-height: 1.1;
+    white-space: nowrap;
+    pointer-events: none;
+    opacity: 0;
+    visibility: hidden;
+    box-shadow: 0 5px 16px rgba(74, 40, 8, .3), inset 0 0 0 3px rgba(230, 180, 110, .75);
+  }
+  .speech-bubble::after {
+    content: "";
+    position: absolute;
+    left: 50%;
+    bottom: -9px;
+    margin-left: -9px;
+    width: 0; height: 0;
+    border: 9px solid transparent;
+    border-top-color: #FFFDF5;
+    border-bottom: 0;
+  }
+  .speech-bubble.on { visibility: visible; animation: bubbleFloat 1.75s ease-out both; }
+  @keyframes bubbleFloat {
+    0% { opacity: 0; transform: translateX(-50%) translateY(14px) scale(.6); }
+    16% { opacity: 1; transform: translateX(-50%) translateY(0) scale(1.1); }
+    28% { transform: translateX(-50%) translateY(0) scale(1); }
+    75% { opacity: 1; }
+    100% { opacity: 0; transform: translateX(-50%) translateY(-18px) scale(1.02); }
+  }
+  .touch-hint {
+    position: absolute;
+    left: 50%;
+    bottom: 27%;
+    transform: translateX(-50%);
+    z-index: 3;
+    padding: 6px 14px;
+    border-radius: 999px;
+    background: rgba(255, 248, 234, .93);
+    color: #7A4318;
+    font-family: Jua, sans-serif;
+    font-size: clamp(13px, 1.5vw, 17px);
+    line-height: 1.2;
+    white-space: nowrap;
+    pointer-events: none;
+    box-shadow: 0 3px 10px rgba(74, 40, 8, .22), inset 0 0 0 1px rgba(190, 140, 80, .38);
+    animation: touchHintPulse 1.8s ease-in-out infinite;
+  }
+  @keyframes touchHintPulse {
+    50% { transform: translateX(-50%) scale(1.06); }
+  }
+
+  .cover-overlay {
+    position: absolute;
+    left: 50%;
+    top: clamp(74px, 13svh, 130px);
+    transform: translateX(-50%);
+    width: min(90%, 920px);
+    z-index: 2;
+    text-align: center;
+    pointer-events: none;
+    color: #FFF9EA;
+    text-shadow:
+      0 1px 2px rgba(80, 44, 10, .8),
+      0 4px 20px rgba(80, 44, 10, .7);
+  }
+  .cover-overlay-label {
+    display: block;
+    font-family: Hahmlet, serif;
+    font-size: clamp(13px, 1.6vw, 19px);
+    margin-bottom: 4px;
+  }
+  .cover-overlay-title {
+    margin: 0;
+    font-family: Jua, sans-serif;
+    font-weight: 400;
+    font-size: clamp(28px, 4.8vw, 60px);
+    line-height: 1.2;
+  }
+
+  .topbar {
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    z-index: 6;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding: calc(10px + env(safe-area-inset-top)) clamp(10px, 2vw, 22px) 10px;
+    pointer-events: none;
+  }
+  .pill {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    min-height: 44px;
+    padding: 9px 16px;
+    border: 0;
+    border-radius: 999px;
+    background: var(--pill-bg);
+    color: var(--pill-ink);
+    font-family: Jua, sans-serif;
+    font-size: clamp(15px, 1.6vw, 18px);
+    line-height: 1.1;
+    white-space: nowrap;
+    cursor: pointer;
+    pointer-events: auto;
+    box-shadow: 0 3px 10px rgba(74, 40, 8, .25), inset 0 0 0 1px rgba(190, 140, 80, .22);
+    transition: transform .15s ease, background .2s ease, color .2s ease;
+  }
+  .pill:active { transform: scale(.96); }
+  .pill.auto[aria-pressed="true"] {
+    background: var(--amber-deep);
+    color: #FFF7E7;
+    box-shadow: 0 3px 10px rgba(74, 40, 8, .3);
+  }
+  .counter {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 6px 14px;
+    border-radius: 999px;
+    background: rgba(255, 248, 234, .84);
+    color: var(--pill-ink);
+    font-family: Jua, sans-serif;
+    font-size: clamp(13px, 1.35vw, 16px);
+    letter-spacing: .04em;
+    white-space: nowrap;
+    box-shadow: 0 2px 8px rgba(74, 40, 8, .18);
+  }
+
+  .auto-hint {
+    position: absolute;
+    top: calc(72px + env(safe-area-inset-top));
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 6;
+    padding: 7px 14px;
+    border-radius: 999px;
+    background: rgba(74, 43, 16, .78);
+    color: #FFF4DC;
+    font-family: Hahmlet, serif;
+    font-size: clamp(12px, 1.3vw, 15px);
+    white-space: nowrap;
+    pointer-events: none;
+  }
+
+  /* 아래쪽 반투명 크림 띠 = 책 아래 여백 */
+  .text-band {
+    position: absolute;
+    left: 0; right: 0; bottom: 0;
+    z-index: 5;
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: clamp(14px, 3vw, 40px);
+    padding: clamp(40px, 8svh, 84px) clamp(16px, 4.5vw, 64px) calc(clamp(14px, 2.6svh, 26px) + env(safe-area-inset-bottom));
+    background: linear-gradient(to top, rgba(255, 248, 235, .97) 0%, rgba(255, 248, 235, .94) 55%, rgba(255, 248, 235, .76) 78%, rgba(255, 248, 235, 0) 100%);
+    pointer-events: none;
+  }
+  .body-text {
+    margin: 0;
+    flex: 1 1 auto;
+    min-width: 0;
+    max-width: 27em;
+    font-family: Hahmlet, serif;
+    font-weight: 500;
+    font-size: clamp(20px, 2.6vw, 34px);
+    line-height: 1.55;
+    color: var(--band-ink);
+    word-break: keep-all;
+    text-shadow: 0 1px 0 rgba(255, 251, 240, .6);
+  }
+  .body-text.is-cover {
+    font-size: clamp(15px, 1.7vw, 20px);
+    font-weight: 400;
+    color: #7A4A1E;
+    letter-spacing: .02em;
+  }
+  .body-text.rise { animation: rise .42s ease both; }
+  @keyframes rise {
+    from { opacity: 0; transform: translateY(8px); }
+    to { opacity: 1; transform: none; }
+  }
+  .band-controls {
+    flex: 0 0 auto;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    pointer-events: auto;
+  }
+  .play-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-height: 52px;
+    padding: 12px 22px;
+    border: 0;
+    border-radius: 999px;
+    background: var(--amber);
+    color: #FFF7E7;
+    font-family: Jua, sans-serif;
+    font-size: clamp(16px, 1.7vw, 21px);
+    line-height: 1;
+    white-space: nowrap;
+    cursor: pointer;
+    box-shadow: 0 5px 14px rgba(74, 40, 8, .32), inset 0 1px 0 rgba(255, 230, 190, .35);
+    transition: transform .15s ease, background .2s ease;
+  }
+  .play-btn:active { transform: scale(.95); }
+  .play-btn.playing {
+    background: var(--amber-deep);
+    animation: pulse 1.8s ease-in-out infinite;
+  }
+  @keyframes pulse {
+    50% { box-shadow: 0 5px 14px rgba(74, 40, 8, .32), 0 0 0 7px rgba(154, 91, 34, .16); }
+  }
+  .play-icon { font-size: .9em; }
+
+  /* ---------- 세로(폰) 화면: 그림 위, 글 아래 ---------- */
+  @media (max-aspect-ratio: 1/1) {
+    .book-title { font-size: clamp(15px, 4.2vw, 20px); }
+    .book-series { font-size: clamp(10px, 2.9vw, 13px); }
+    .shelf-row { gap: clamp(10px, 3vw, 18px); padding: 0 clamp(4px, 2vw, 12px); }
+
+    .stage {
+      display: flex;
+      flex-direction: column;
+    }
+    .topbar {
+      position: relative;
+      order: 1;
+      flex: 0 0 auto;
+    }
+    .page-area {
+      position: relative;
+      inset: auto;
+      order: 2;
+      flex: 0 0 auto;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      box-shadow: 0 12px 24px rgba(90, 52, 16, .22);
+    }
+    .cover-overlay { top: 9%; }
+    .cover-overlay-label { font-size: 12px; }
+    .cover-overlay-title { font-size: clamp(21px, 5.8vw, 30px); }
+    .flip-hint { bottom: 10px; padding: 6px 14px; font-size: 13px; }
+    .touch-hint { bottom: 8px; padding: 4px 12px; font-size: 13px; }
+    .speech-bubble { top: 8%; padding: 6px 18px; font-size: clamp(20px, 6.2vw, 30px); }
+    .auto-hint {
+      position: static;
+      order: 3;
+      transform: none;
+      align-self: center;
+      margin: 10px auto 0;
+    }
+    .text-band {
+      position: relative;
+      left: auto; right: auto; bottom: auto;
+      order: 4;
+      flex: 1 1 auto;
+      min-height: 0;
+      overflow-y: auto;
+      flex-direction: column;
+      align-items: stretch;
+      justify-content: flex-start;
+      gap: clamp(16px, 3.2svh, 26px);
+      padding: clamp(20px, 4svh, 36px) clamp(20px, 6vw, 40px) calc(clamp(20px, 4svh, 32px) + env(safe-area-inset-bottom));
+      background: linear-gradient(180deg, #FFF9EE 0%, #FBF0DC 100%);
+      pointer-events: auto;
+    }
+    .body-text {
+      flex: 0 0 auto;
+      max-width: none;
+      font-size: clamp(21px, 5.6vw, 28px);
+      line-height: 1.65;
+    }
+    .body-text.is-cover { font-size: clamp(14px, 3.8vw, 17px); }
+    .band-controls { justify-content: flex-start; }
+  }
+
+  /* 아주 낮은 가로 화면(폰을 눕힌 경우) */
+  @media (orientation: landscape) and (max-height: 520px) {
+    .text-band { padding-top: 40px; padding-bottom: calc(10px + env(safe-area-inset-bottom)); }
+    .body-text { font-size: clamp(16px, 2.3vw, 21px); line-height: 1.45; }
+    .play-btn { min-height: 44px; padding: 9px 16px; font-size: 15px; }
+    .pill { min-height: 44px; padding: 8px 12px; font-size: 13px; }
+    .topbar { padding-top: calc(8px + env(safe-area-inset-top)); padding-bottom: 6px; }
+    .auto-hint { top: calc(58px + env(safe-area-inset-top)); }
+    .flip-hint { bottom: 34%; }
+    .touch-hint { bottom: 38%; }
+    .speech-bubble { top: 6%; font-size: clamp(18px, 2.6vw, 28px); padding: 5px 16px; }
+  }
+
+  /* ---------- 다 읽었어요 ---------- */
+  .ending {
+    position: absolute;
+    inset: 0;
+    z-index: 20;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 24px;
+    background: rgba(70, 42, 14, .48);
+  }
+  .ending-panel {
+    width: min(540px, 100%);
+    padding: clamp(24px, 4svh, 40px) clamp(20px, 4vw, 44px) clamp(20px, 3.4svh, 32px);
+    border-radius: 22px;
+    background: linear-gradient(180deg, #FFF9EC 0%, #FBEDD5 100%);
+    color: #4A2B10;
+    text-align: center;
+    box-shadow: 0 24px 60px rgba(40, 20, 4, .45), inset 0 0 0 2px rgba(190, 140, 80, .35);
+    animation: pop .28s ease both;
+  }
+  @keyframes pop {
+    from { opacity: 0; transform: scale(.95) translateY(8px); }
+    to { opacity: 1; transform: none; }
+  }
+  .ending-panel h2 {
+    margin: 0 0 8px;
+    font-family: Jua, sans-serif;
+    font-weight: 400;
+    font-size: clamp(26px, 3.4vw, 38px);
+    line-height: 1.2;
+    color: #4A2B10;
+  }
+  .ending-panel p {
+    margin: 0 0 clamp(16px, 2.6svh, 24px);
+    font-family: Hahmlet, serif;
+    font-size: clamp(16px, 1.8vw, 20px);
+    line-height: 1.55;
+    color: #5B3A1B;
+  }
+  .ending-actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 10px;
+  }
+  .btn-primary, .btn-second {
+    min-height: 52px;
+    padding: 12px 24px;
+    border: 0;
+    border-radius: 999px;
+    font-family: Jua, sans-serif;
+    font-size: clamp(17px, 1.8vw, 21px);
+    line-height: 1.1;
+    cursor: pointer;
+    transition: transform .15s ease, background .2s ease;
+  }
+  .btn-primary {
+    background: var(--amber-darkest);
+    color: #FFF7E7;
+    box-shadow: 0 5px 14px rgba(74, 40, 8, .32);
+  }
+  .btn-second {
+    background: #F1DDBC;
+    color: #4A2B10;
+    box-shadow: inset 0 0 0 1px rgba(160, 110, 55, .35);
+  }
+  .btn-primary:active, .btn-second:active { transform: scale(.96); }
+  .btn-listen {
+    margin-top: 10px;
+    min-height: 44px;
+    padding: 8px 16px;
+    border: 0;
+    border-radius: 999px;
+    background: transparent;
+    font-family: Hahmlet, serif;
+    font-size: clamp(15px, 1.5vw, 18px);
+    color: #6B4318;
+    text-decoration: underline;
+    text-underline-offset: 4px;
+    cursor: pointer;
+  }
+
+  .toast {
+    position: absolute;
+    left: 50%;
+    bottom: calc(24px + env(safe-area-inset-bottom));
+    transform: translateX(-50%);
+    z-index: 30;
+    max-width: calc(100% - 32px);
+    padding: 10px 18px;
+    border-radius: 999px;
+    background: rgba(56, 32, 10, .9);
+    color: #FFF4DC;
+    font-family: Hahmlet, serif;
+    font-size: 15px;
+    text-align: center;
+    pointer-events: none;
+  }
+
+  @media (max-width: 380px) {
+    .topbar { gap: 6px; padding-left: 8px; padding-right: 8px; }
+    .pill { padding: 8px 12px; font-size: 13px; }
+    .counter { padding: 5px 10px; font-size: 12px; }
+    .play-btn { padding: 12px 18px; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+      animation-duration: .01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: .01ms !important;
+    }
+  }
+
+  /* ---------- 첫 화면 표지 (세션에 한 번만 잠깐 보였다가 책장으로 이어진다) ---------- */
+  .splash {
+    position: fixed;
+    inset: 0;
+    z-index: 60;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: calc(24px + env(safe-area-inset-top)) 24px calc(24px + env(safe-area-inset-bottom));
+    background:
+      radial-gradient(52% 46% at 50% 32%, rgba(255, 247, 216, .96) 0%, rgba(255, 238, 195, .55) 48%, rgba(255, 236, 185, 0) 80%),
+      linear-gradient(180deg, #FAE9C8 0%, #F0D5A5 52%, #DFB884 100%);
+    opacity: 1;
+    transition: opacity .48s ease, transform .48s ease;
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .splash.is-hiding { opacity: 0; transform: scale(1.03); pointer-events: none; }
+  .splash-stars {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background-image:
+      radial-gradient(circle at 14% 18%, rgba(255, 252, 232, .95) 0 3px, transparent 5px),
+      radial-gradient(circle at 84% 14%, rgba(255, 252, 232, .85) 0 2.5px, transparent 4.5px),
+      radial-gradient(circle at 74% 30%, rgba(255, 252, 232, .7) 0 2px, transparent 4px),
+      radial-gradient(circle at 22% 34%, rgba(255, 252, 232, .7) 0 2px, transparent 4px),
+      radial-gradient(circle at 88% 62%, rgba(255, 252, 232, .6) 0 2.5px, transparent 4.5px),
+      radial-gradient(circle at 10% 72%, rgba(255, 252, 232, .6) 0 2px, transparent 4px),
+      radial-gradient(circle at 30% 86%, rgba(255, 252, 232, .5) 0 1.5px, transparent 3.5px),
+      radial-gradient(circle at 70% 78%, rgba(255, 252, 232, .55) 0 1.5px, transparent 3.5px);
+    animation: splashTwinkle 2.2s ease-in-out infinite;
+  }
+  .splash-inner {
+    position: relative;
+    text-align: center;
+    animation: splashIn .5s ease both;
+  }
+  .splash-book {
+    width: 172px;
+    margin: 0 auto;
+  }
+  .splash-book img {
+    display: block;
+    width: 136px;
+    height: 136px;
+    margin: 0 auto;
+    border-radius: 32px;
+    box-shadow: 0 14px 30px rgba(74, 40, 8, .3);
+    animation: splashFloat 2.6s ease-in-out infinite;
+    user-select: none;
+  }
+  .splash-plank {
+    width: 172px;
+    height: 15px;
+    margin: -3px auto 0;
+    border-radius: 8px;
+    background: linear-gradient(180deg, #DFAF70 0%, #C68B4C 46%, #9A632F 100%);
+    box-shadow: 0 6px 10px rgba(74, 40, 8, .26), inset 0 1px 0 rgba(255, 240, 212, .55);
+  }
+  .splash-title {
+    margin: 22px 0 8px;
+    font-family: Jua, sans-serif;
+    font-weight: 400;
+    font-size: clamp(32px, 8.6vw, 48px);
+    line-height: 1.15;
+    letter-spacing: -.01em;
+    color: #4A2B10;
+    text-shadow: 0 2px 0 rgba(255, 247, 232, .85);
+  }
+  .splash-sub {
+    margin: 0;
+    font-family: Hahmlet, serif;
+    font-weight: 500;
+    font-size: clamp(15px, 3.9vw, 20px);
+    line-height: 1.5;
+    color: #6B4318;
+  }
+  .splash-tap {
+    margin: 26px 0 0;
+    font-family: Hahmlet, serif;
+    font-weight: 400;
+    font-size: clamp(13px, 3.2vw, 15px);
+    color: #7A4D1F;
+    animation: splashPulse 1.6s ease-in-out infinite;
+  }
+  @keyframes splashIn {
+    from { opacity: 0; transform: translateY(12px) scale(.96); }
+    to { opacity: 1; transform: none; }
+  }
+  @keyframes splashFloat {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-6px); }
+  }
+  @keyframes splashTwinkle {
+    0%, 100% { opacity: .55; }
+    50% { opacity: 1; }
+  }
+  @keyframes splashPulse {
+    0%, 100% { opacity: .45; }
+    50% { opacity: 1; }
+  }
+  /* 표지가 걷힌 뒤 책장이 살짝 떠오르듯 나타난다 */
+  .splash-done .shelf-view { animation: shelfIn .6s ease both; }
+  @keyframes shelfIn {
+    from { opacity: 0; transform: scale(.985); }
+    to { opacity: 1; transform: none; }
+  }
+</style>
+</head>
+<body>
+
+<!-- 첫 화면 표지 (세션에 한 번만 잠깐 떴다가 책장으로 바뀐다) -->
+<div class="splash" id="splash" aria-label="전래·명작 동화책장" hidden>
+  <div class="splash-stars" aria-hidden="true"></div>
+  <div class="splash-inner">
+    <div class="splash-book">
+      <img src="icon-192.png" width="136" height="136" alt="" draggable="false">
+      <div class="splash-plank" aria-hidden="true"></div>
+    </div>
+    <h1 class="splash-title">전래·명작 동화책장</h1>
+    <p class="splash-sub">도윤이에게 남겨 주는 평생의 옛이야기</p>
+    <p class="splash-tap">탭하면 바로 열려요</p>
+  </div>
+</div>
+
+<!-- 책장 화면 -->
+<section class="shelf-view" id="shelfView" aria-label="전래·명작 동화책장">
+  <header class="shelf-head">
+    <h1>전래·명작 동화책장</h1>
+    <p class="shelf-note">한국 전래 · 세계 명작 · 이솝 우화를 읽어 드려요</p>
+  </header>
+
+  <nav class="topic-tabs" id="topicTabs" role="tablist" aria-label="시리즈 주제"></nav>
+
+  <div class="shelf-stage">
+    <div class="shelf-set" id="shelfSet"></div>
+  </div>
+
+  <p class="shelf-hint">표지를 누르면 책이 펼쳐져요</p>
+</section>
+
+<!-- 독서 화면 -->
+<section class="reader-view" id="readerView" aria-label="동화책 읽기" hidden>
+  <div class="stage" id="stage">
+    <div class="page-area" id="pageArea" aria-label="그림책 쪽 — 손가락으로 밀어 넘기거나 화살표 키로 넘겨요">
+      <div class="page-layer base" id="baseLayer">
+        <img class="page-img" id="baseImg" alt="" draggable="false">
+        <div class="cover-overlay" id="coverOverlay" hidden>
+          <span class="cover-overlay-label" id="coverOverlayLabel">도윤이 이야기 · 첫 번째 책</span>
+          <h2 class="cover-overlay-title" id="coverOverlayTitle">김도윤, 세상에 온 날</h2>
+        </div>
+      </div>
+      <div class="flip-hint" id="flipHint" hidden aria-hidden="true">손으로 밀어서 넘겨 보세요</div>
+      <div class="speech-bubble" id="speechBubble" hidden aria-hidden="true"><span id="speechBubbleText"></span></div>
+      <div class="touch-hint" id="touchHint" hidden aria-hidden="true">👆 톡 눌러 보세요!</div>
+    </div>
+
+    <header class="topbar">
+      <button type="button" class="pill" id="btnShelf" aria-label="책장으로 돌아가기"><span aria-hidden="true">←</span> <span>책장</span></button>
+      <span class="counter" id="counter" aria-live="polite">1 / 10</span>
+      <button type="button" class="pill auto" id="btnAuto" aria-pressed="false"><span aria-hidden="true" id="autoIcon">▶</span> <span id="autoLabel">처음부터 듣기</span></button>
+    </header>
+
+    <div class="auto-hint" id="autoHint" hidden>듣는 중 · 화면을 누르면 멈춰요</div>
+
+    <div class="text-band" id="textBand">
+      <p class="body-text" id="bodyText"></p>
+      <div class="band-controls">
+        <button type="button" class="play-btn" id="btnPlay" aria-pressed="false">
+          <span class="play-icon" id="playIcon" aria-hidden="true">▶</span>
+          <span id="playLabel">읽어주기</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- 종이 말림(Page Curl) 캔버스: 넘기는 동안에만 보인다 -->
+    <canvas class="curl-canvas" id="curlCanvas" aria-hidden="true" hidden></canvas>
+  </div>
+
+  <div class="ending" id="ending" hidden role="dialog" aria-modal="true" aria-labelledby="endingTitle">
+    <div class="ending-panel">
+      <h2 id="endingTitle">다 읽었어요!</h2>
+      <p id="endingText">또 읽을래요? 도윤이의 첫 번째 이야기가 여기서 끝났어요.</p>
+      <div class="ending-actions">
+        <button type="button" class="btn-primary" id="btnRestart">처음부터 다시</button>
+        <button type="button" class="btn-second" id="btnEndShelf">표지로 돌아가기</button>
+      </div>
+      <button type="button" class="btn-listen" id="btnEndListen"><span aria-hidden="true">▶</span> 처음부터 듣기</button>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+</section>
+
+<audio id="voice" preload="none" playsinline></audio>
+<audio id="soundAudio" preload="none" playsinline></audio>
+
+<script id="audioPack">
+/* 전래·명작 동화책장은 오디오를 별도 파일(books/<bookId>/audio/pNN.mp3)로 둔다.
+   (독립 웹이라 파일 수 제한이 없고, 한 번 들은 쪽은 Service Worker가 캐시한다.)
+   엔진의 resolveAudio()가 빈 팩을 만나면 파일 경로를 그대로 재생한다. */
+window.__DOYUN_AUDIO_PACK = {};
+</script>
+<script>
+(function () {
+  'use strict';
+
+  /* ---------- 책장 데이터 ----------
+     전래·명작 동화책장: 한국 전래 / 세계 명작 / 이솝 우화
+     새 책은 BOOKS 끝에 추가하고, 자산은 books/<bookId>/ 아래에 둔다. */
+  var SERIES = ['전체', '한국 전래', '세계 명작', '이솝 우화'];
+
+  var BOOKS = [
+    {
+      "id": "heungbu-and-nolbu",
+      "title": "흥부와 놀부",
+      "series": "한국 전래",
+      "coverLabel": "한국 전래 · 첫 번째 책",
+      "endingText": "또 읽을래요? 욕심 많던 놀부도 착해져서, 흥부와 놀부는 오래오래 사이좋게 살았어요.",
+      "pages": [
+        {
+          "img": "books/heungbu-and-nolbu/img/p01.jpg",
+          "audio": "books/heungbu-and-nolbu/audio/p01.mp3",
+          "alt": "봄 햇살이 비치는 초가집 마당, 흰 머리띠를 한 흥부와 남색 조끼의 놀부가 커다란 박을 사이에 두고 마주 서 있고, 부리에 박씨를 문 제비가 날아오는 표지 그림",
+          "lines": [
+            "흥부와 놀부.",
+            "마음 착한 동생과 욕심 많은 형의 옛이야기."
+          ],
+          "cover": true
+        },
+        {
+          "img": "books/heungbu-and-nolbu/img/p02.jpg",
+          "audio": "books/heungbu-and-nolbu/audio/p02.mp3",
+          "alt": "초가집과 기와집이 나란히 보이는 마을 풍경, 앞에는 웃는 흥부와 팔짱을 낀 놀부가 나란히 서 있는 그림",
+          "lines": [
+            "옛날 옛적, 어느 마을에 형 놀부와 동생 흥부가 살았어요.",
+            "형 놀부는 욕심이 많고 심술궂었고, 동생 흥부는 마음씨가 비단결처럼 착했지요."
+          ]
+        },
+        {
+          "img": "books/heungbu-and-nolbu/img/p03.jpg",
+          "audio": "books/heungbu-and-nolbu/audio/p03.mp3",
+          "alt": "기와집 대문 앞, 남색 조끼의 놀부가 문을 가리키며 소리치고, 흥부가 아내와 아이들의 손을 잡고 나오는 그림",
+          "lines": [
+            "아버지가 돌아가시자, 놀부는 재산을 혼자 다 차지하고 흥부네 식구들을 쫓아냈어요.",
+            "\"이 집은 이제 내 집이다! 당장 나가거라!\"",
+            "흥부는 눈물을 꾹 참고 아내와 아이들의 손을 잡고 집을 나섰지요."
+          ]
+        },
+        {
+          "img": "books/heungbu-and-nolbu/img/p04.jpg",
+          "audio": "books/heungbu-and-nolbu/audio/p04.mp3",
+          "alt": "언덕 아래 아담한 초가 오두막 앞마당에서 흥부가 아내와 아이들과 함께 즐겁게 일하는 그림",
+          "lines": [
+            "흥부는 언덕 아래 작은 오두막을 짓고 살았어요.",
+            "날마다 나무를 하고 품을 팔아 열심히 일했지만, 밥 한 끼 배불리 먹기 어려웠지요.",
+            "그래도 흥부네 식구들은 서로 도우며 웃음을 잃지 않았답니다."
+          ]
+        },
+        {
+          "img": "books/heungbu-and-nolbu/img/p05.jpg",
+          "audio": "books/heungbu-and-nolbu/audio/p05.mp3",
+          "alt": "기와집 마당에서 빨간 한복의 놀부 아내가 밥주걱을 휘두르고 놀란 흥부의 뺨에 밥풀이 붙어 있으며, 문가에서 놀부가 키득거리며 보고 있는 그림",
+          "lines": [
+            "굶주린 아이들이 보채자, 흥부는 형님 집에 가서 쌀 한 됫박만 꾸어 달라고 했어요.",
+            "\"형님, 아이들이 굶고 있습니다. 쌀 좀 주십시오.\"",
+            "그런데 심술궂은 형수는 밥주걱을 들고 나와 흥부의 뺨을 철썩 때렸어요! \"밥을 달라고? 에잇!\"",
+            "흥부는 뺨에 붙은 밥풀을 떼어 먹으며 슬슬 돌아왔답니다."
+          ]
+        },
+        {
+          "img": "books/heungbu-and-nolbu/img/p06.jpg",
+          "audio": "books/heungbu-and-nolbu/audio/p06.mp3",
+          "alt": "봄날 흥부네 초가집 처마 밑 제비 둥지에서 아기 제비들이 짹짹거리고, 흥부가 아내와 아이들과 올려다보며 웃는 그림",
+          "lines": [
+            "얼마 뒤 따뜻한 봄이 왔어요.",
+            "흥부네 오두막 처마 밑에 제비 한 쌍이 날아와 둥지를 틀었지요.",
+            "흥부는 반가워하며 아이들에게 일렀어요. \"제비가 우리 집에 놀러 왔으니, 둥지를 건드리면 안 돼!\""
+          ]
+        },
+        {
+          "img": "books/heungbu-and-nolbu/img/p07.jpg",
+          "audio": "books/heungbu-and-nolbu/audio/p07.mp3",
+          "alt": "처마 밑 제비 둥지로 기어 오르는 커다란 구렁이와, 마당 바닥에 떨어진 아기 제비에게 달려가는 흥부의 그림",
+          "lines": [
+            "그런데 어느 날, 커다란 구렁이가 둥지로 기어 올라왔어요!",
+            "\"앗! 저 못된 구렁이!\" 흥부가 소리치며 쫓아냈지만, 놀란 새끼 제비 한 마리가 뚝 떨어지고 말았어요.",
+            "바닥에 떨어진 새끼 제비는 다리가 부러져 짹짹 울고 있었지요."
+          ]
+        },
+        {
+          "img": "books/heungbu-and-nolbu/img/p08.jpg",
+          "audio": "books/heungbu-and-nolbu/audio/p08.mp3",
+          "alt": "흥부의 두 손 위에 앉은 아기 제비의 부러진 다리를 조기 껍질과 실로 정성껏 감아 매어 주는 그림",
+          "lines": [
+            "흥부는 달려가 새끼 제비를 두 손으로 조심조심 받쳐 들었어요.",
+            "그리고 부러진 다리를 조기 껍질로 감싸고, 실로 칭칭 동여매 주었지요.",
+            "\"불쌍한 것, 어서 나아라.\"",
+            "흥부의 정성 덕분에 제비는 한 달 만에 씩씩하게 날 수 있게 되었어요."
+          ]
+        },
+        {
+          "img": "books/heungbu-and-nolbu/img/p09.jpg",
+          "audio": "books/heungbu-and-nolbu/audio/p09.mp3",
+          "alt": "가을 하늘로 떠나는 제비를 마당에서 손을 흔들며 배웅하는 흥부네 가족의 그림",
+          "lines": [
+            "가을이 되자 제비는 처마 위를 빙빙 돌며 작별 인사를 했어요.",
+            "\"제비야, 내년 봄에 꼭 다시 오너라!\"",
+            "제비는 짹짹 하고 대답하더니, 따뜻한 남쪽 나라로 날아갔답니다."
+          ]
+        },
+        {
+          "img": "books/heungbu-and-nolbu/img/p10.jpg",
+          "audio": "books/heungbu-and-nolbu/audio/p10.mp3",
+          "alt": "봄꽃이 핀 오두막 마당에서 날아온 제비가 흥부 앞에 박씨 한 알을 떨어뜨리고, 흥부가 박씨를 손에 올려다보며 웃는 그림",
+          "lines": [
+            "이듬해 봄, 꽃이 활짝 핀 흥부네 집에 그 제비가 다시 돌아왔어요!",
+            "제비는 흥부 머리 위를 빙빙 돌더니, 입에 물고 온 것을 똑 떨어뜨렸어요.",
+            "콩알만 한 박씨 한 알이었지요. \"고마워, 제비야. 잘 키워 볼게!\""
+          ]
+        },
+        {
+          "img": "books/heungbu-and-nolbu/img/p11.jpg",
+          "audio": "books/heungbu-and-nolbu/audio/p11.mp3",
+          "alt": "오두막 지붕 위로 넝쿨이 가득 뻗어 커다란 박 여러 개가 주렁주렁 열린 가을 풍경과, 올려다보며 기뻐하는 흥부 부부의 그림",
+          "lines": [
+            "흥부는 박씨를 울타리 밑에 정성껏 심고, 날마다 물을 주었어요.",
+            "싹이 쑥 트고 넝쿨이 쑥쑥 뻗어 오두막 지붕을 온통 덮더니, 가을에는 집채만 한 박이 주렁주렁 열렸지요.",
+            "흥부와 아내는 신이 나서 마주 앉았어요. \"박 속은 맛있는 나물로 먹자!\""
+          ]
+        },
+        {
+          "img": "books/heungbu-and-nolbu/img/p12.jpg",
+          "audio": "books/heungbu-and-nolbu/audio/p12.mp3",
+          "alt": "마당에서 흥부 부부가 큰 톱으로 첫째 박을 가르자, 갈라진 박에서 하얀 쌀이 와르르 쏟아져 나오는 그림",
+          "lines": [
+            "흥부와 아내는 큰 톱을 마주 잡고 박을 타기 시작했어요.",
+            "\"슬근슬근 톱질이야, 당기어라 톱질이야!\"",
+            "쩍— 첫째 박이 갈라지자, 하얀 쌀이 와르르 쏟아져 나왔어요!",
+            "\"와! 쌀이다, 쌀!\""
+          ]
+        },
+        {
+          "img": "books/heungbu-and-nolbu/img/p13.jpg",
+          "audio": "books/heungbu-and-nolbu/audio/p13.mp3",
+          "alt": "기와집이 뚝딱 지어지고 금은보화와 비단옷이 가득 쌓인 마당에서 흥부네 가족이 환하게 웃고 있는 그림",
+          "lines": [
+            "둘째 박에서는 금은보화가 반짝반짝 쏟아졌어요.",
+            "셋째 박에서는 목수들이 우르르 나와 고래 등 같은 기와집을 뚝딱 지어 주었지요.",
+            "넷째 박에서는 고운 비단옷과 세간살이까지 끝없이 나왔어요.",
+            "하룻밤 사이에 흥부네는 마을에서 제일가는 부자가 되었답니다."
+          ]
+        },
+        {
+          "img": "books/heungbu-and-nolbu/img/p14.jpg",
+          "audio": "books/heungbu-and-nolbu/audio/p14.mp3",
+          "alt": "기와집 처마 아래에서 욕심 가득한 표정의 놀부가 아기 제비의 멀쩡한 다리를 일부러 부러뜨리고 대충 실로 묶는 장면의 그림",
+          "lines": [
+            "이 소식을 들은 놀부는 배가 아파 견딜 수 없었어요.",
+            "\"흥부가 제비 다리를 고쳐 부자가 됐다고? 그럼 나도!\"",
+            "놀부는 자기 집 처마에 있던 멀쩡한 새끼 제비를 잡아다가, 다리를 뚝 부러뜨리고 대충 실로 동여매 놓았지요."
+          ]
+        },
+        {
+          "img": "books/heungbu-and-nolbu/img/p15.jpg",
+          "audio": "books/heungbu-and-nolbu/audio/p15.mp3",
+          "alt": "놀부네 마당에서 갈라진 박에서 도깨비들이 튀어나와 방망이를 휘두르고, 똥물이 콸콸 쏟아져 놀부와 아내가 깜짝 놀라 도망치는 익살스러운 그림",
+          "lines": [
+            "이듬해 봄, 놀부네도 박씨를 받아 심었어요. 가을이 되자 커다란 박이 주렁주렁 열렸지요.",
+            "놀부는 신이 나서 톱을 들었어요. \"슬근슬근 톱질이야~ 보물아, 쏟아져라!\"",
+            "쩍— 첫째 박에서는 도깨비들이 히히덕거리며 방망이를 휘둘러 댔고, 둘째 박에서는 똥물이 콸콸 쏟아졌어요!",
+            "셋째 박에서는 장군들이 우르르 나와 돈도 쌀도 다 가져가 버렸지요."
+          ]
+        },
+        {
+          "img": "books/heungbu-and-nolbu/img/p16.jpg",
+          "audio": "books/heungbu-and-nolbu/audio/p16.mp3",
+          "alt": "기와집 마당에서 고개 숙여 사과하는 놀부를 흥부가 활짝 웃으며 안아 주고, 두 가족이 함께 웃고 있는 따뜻한 마지막 그림",
+          "lines": [
+            "순식간에 놀부는 재산을 모두 잃고 거지가 되었어요. \"아이고, 내 재산! 내 집!\"",
+            "놀부는 그제야 자기 잘못을 뉘우치며 흥부를 찾아가 고개를 숙였어요. \"흥부야, 형이 잘못했다. 용서해 다오.\"",
+            "착한 흥부는 웃으며 형과 가족들을 따뜻하게 맞아들였어요.",
+            "그리고 재산을 반으로 나누어 함께 살았지요. 그 뒤로 놀부는 착한 사람이 되어, 형제는 오래오래 사이좋게 살았답니다."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tortoise-and-hare-classic",
+      "title": "토끼와 거북이",
+      "series": "이솝 우화",
+      "coverLabel": "이솝 우화 · 첫 번째 책",
+      "endingText": "또 읽을래요? 천천히 가도 포기하지 않으면 도착한다는 걸, 토끼와 거북이가 가르쳐 주었어요.",
+      "pages": [
+        {
+          "img": "books/tortoise-and-hare-classic/img/p01.jpg",
+          "audio": "books/tortoise-and-hare-classic/audio/p01.mp3",
+          "alt": "햇살 드는 숲속 길 출발선, 파란 스카프의 하얀 토끼와 노란 리본의 초록 거북이가 나란히 서 있고, 여우 심판과 숲속 동물들이 모여 있는 표지 그림",
+          "lines": [
+            "토끼와 거북이.",
+            "숲속 달리기 시합 — 누가 먼저 결승선에 닿을까요?"
+          ],
+          "cover": true
+        },
+        {
+          "img": "books/tortoise-and-hare-classic/img/p02.jpg",
+          "audio": "books/tortoise-and-hare-classic/audio/p02.mp3",
+          "alt": "숲속 빈터에서 두 발을 든 채 우쭐대며 웃는 하얀 토끼를 다람쥐와 고슴도치, 아기 사슴 친구들이 둘러보고 있는 그림",
+          "lines": [
+            "어느 맑은 봄날, 숲속 길에서 토끼가 친구들 앞에서 우쭐댔어요.",
+            "\"이 숲에서 나보다 빠른 친구는 없지! 깡충깡충, 바람보다도 빠르다고!\"",
+            "토끼는 긴 귀를 쫑긋 세우고 콧등을 번쩍 들었지요."
+          ]
+        },
+        {
+          "img": "books/tortoise-and-hare-classic/img/p03.jpg",
+          "audio": "books/tortoise-and-hare-classic/audio/p03.mp3",
+          "alt": "엉금엉금 걸어오는 초록 거북이를 가리키며 키득키득 웃는 하얀 토끼와 웃는 숲속 친구들의 그림",
+          "lines": [
+            "그때 거북이가 엉금엉금 기어왔어요.",
+            "토끼가 키득키득 웃으며 놀렸지요. \"느림보 거북아, 그 짧은 다리로 언제 가니?\"",
+            "친구들도 까르르 웃었어요."
+          ]
+        },
+        {
+          "img": "books/tortoise-and-hare-classic/img/p04.jpg",
+          "audio": "books/tortoise-and-hare-classic/audio/p04.mp3",
+          "alt": "차분하게 토끼를 올려다보며 시합을 제안하는 초록 거북이와, 배를 잡고 웃는 하얀 토끼의 그림",
+          "lines": [
+            "그런데 거북이는 깜짝 놀라지 않고 차분히 말했어요.",
+            "\"그럼 우리 달리기 시합을 해 볼까? 누가 먼저 결승선에 닿는지.\"",
+            "토끼는 어이가 없어 배를 잡고 웃다가, \"좋아! 그럼 그러지!\" 하고 대답했지요."
+          ]
+        },
+        {
+          "img": "books/tortoise-and-hare-classic/img/p05.jpg",
+          "audio": "books/tortoise-and-hare-classic/audio/p05.mp3",
+          "alt": "언덕 위 빨간 리본 결승선 앞, 출발선에 나란히 선 토끼와 거북이를 심판 여우와 숲속 동물들이 둘러싸고 응원하는 그림",
+          "lines": [
+            "숲속 동물들이 우르르 모여들었어요. 다람쥐도 고슴도치도 아기 사슴도 \"가자, 가자!\" 하고 응원했지요.",
+            "여우가 심판을 맡아 길을 정하고, 언덕 위 나무 두 그루 사이에 빨간 리본을 매어 결승선을 만들었어요.",
+            "\"준비— 땅!\""
+          ]
+        },
+        {
+          "img": "books/tortoise-and-hare-classic/img/p06.jpg",
+          "audio": "books/tortoise-and-hare-classic/audio/p06.mp3",
+          "alt": "출발선을 지나 먼 앞서 달려가는 하얀 토끼와, 출발선 근처에서 묵묵히 한 걸음씩 걷는 초록 거북이의 그림",
+          "lines": [
+            "땅! 출발 신호가 떨어지자, 토끼는 슝— 하고 순식간에 멀리 달려가 버렸어요.",
+            "거북이는 묵묵히 한 걸음, 또 한 걸음 내딛었지요.",
+            "\"하나, 둘, 하나, 둘.\""
+          ]
+        },
+        {
+          "img": "books/tortoise-and-hare-classic/img/p07.jpg",
+          "audio": "books/tortoise-and-hare-classic/audio/p07.mp3",
+          "alt": "언덕길에서 뒤를 돌아보며 씩 웃는 하얀 토끼와, 저 멀리 구불구불한 길 끝에 아주 작게 보이는 초록 거북이의 그림",
+          "lines": [
+            "한참을 달리던 토끼는 뒤를 돌아보았어요.",
+            "거북이는 아직 까마득히 멀리, 보이지도 않았지요.",
+            "\"이 정도면 잠깐 낮잠이나 자도 넉넉히 이기겠는데?\""
+          ]
+        },
+        {
+          "img": "books/tortoise-and-hare-classic/img/p08.jpg",
+          "audio": "books/tortoise-and-hare-classic/audio/p08.mp3",
+          "alt": "커다란 나무 그늘 아래 풀밭에 누워 꿀잠을 자는 하얀 토끼에게 꽃잎이 살랑살랑 날리는 그림",
+          "lines": [
+            "토끼는 길가의 커다란 나무 그늘 아래에 드러누웠어요.",
+            "\"아암— 잠깐만 눈 붙이고 갈까?\"",
+            "꽃잎이 살랑살랑 날아와도 토끼는 스르르 깊은 잠에 빠졌지요. 쿨쿨."
+          ]
+        },
+        {
+          "img": "books/tortoise-and-hare-classic/img/p09.jpg",
+          "audio": "books/tortoise-and-hare-classic/audio/p09.mp3",
+          "alt": "잠든 토끼를 살며시 지나쳐 땀을 닦으며 언덕길을 오르는 초록 거북이의 그림",
+          "lines": [
+            "그동안 거북이는 뜨거운 햇볕 아래 땀을 뻘뻘 흘리면서도 쉬지 않고 걸었어요.",
+            "\"조금만 더, 조금만 더.\"",
+            "마침내 잠든 토끼 곁을 조용히 지나쳐, 언덕길을 묵묵히 올라갔지요."
+          ]
+        },
+        {
+          "img": "books/tortoise-and-hare-classic/img/p10.jpg",
+          "audio": "books/tortoise-and-hare-classic/audio/p10.mp3",
+          "alt": "노을 지는 언덕길을 숨차게 내달리는 하얀 토끼와, 멀리 결승선에서 환호하는 숲속 동물들의 그림",
+          "lines": [
+            "해가 기울 무렵, 저 멀리 결승선에서 동물들의 환호 소리가 들려왔어요.",
+            "\"와아— 거북이가 이겼다!\"",
+            "화들짝 잠이 깬 토끼는 깜짝 놀라 온 힘을 다해 달음박질쳤어요."
+          ]
+        },
+        {
+          "img": "books/tortoise-and-hare-classic/img/p11.jpg",
+          "audio": "books/tortoise-and-hare-classic/audio/p11.mp3",
+          "alt": "빨간 리본을 끊고 결승선을 통과한 초록 거북이를 숲속 동물들이 둘러싸고 만세하며 축하하는 노을빛 그림",
+          "lines": [
+            "하지만 이미 거북이가 빨간 리본을 끊고 결승선을 통과한 뒤였어요!",
+            "동물들이 거북이를 둘러싸고 \"만세! 만세!\" 하고 춤을 췄지요.",
+            "거북이는 헥헥 숨을 몰아쉬며도 환하게 웃었어요."
+          ]
+        },
+        {
+          "img": "books/tortoise-and-hare-classic/img/p12.jpg",
+          "audio": "books/tortoise-and-hare-classic/audio/p12.mp3",
+          "alt": "노을 진 결승선 앞에서 하얀 토끼와 초록 거북이가 손을 꼭 잡고 환하게 웃으며, 친구들이 노래하며 축하하는 마지막 그림",
+          "lines": [
+            "토끼는 얼굴이 빨개져 고개를 푹 숙였어요. \"거북아, 미안해. 내가 너무 우쭐댔어.\"",
+            "거북이는 웃으며 토끼의 손을 꼭 잡았어요.",
+            "\"괜찮아, 토끼야. 천천히 가도 포기하지 않으면 도착할 수 있단다.\"",
+            "그날부터 토끼와 거북이는 사이좋은 단짝 친구가 되었답니다."
+          ]
+        }
+      ]
+    }
+  ];
+
+  /* 오디오는 페이지 안 data URI 팩(audioPack 블록)에 들어 있다.
+     BOOKS에는 원래 파일 경로를 두고, 재생할 때 resolveAudio()가 내장 data URI로 바꿔 준다. */
+  var AUDIO_PACK = (typeof window !== 'undefined' && window.__DOYUN_AUDIO_PACK) || {};
+  function resolveAudio(src) {
+    if (!src) return src;
+    return AUDIO_PACK[src] || src;
+  }
+
+  var PAGES = [];                 // 지금 펼친 책의 쪽들 (책을 열 때 채운다)
+  var currentBook = null;
+  var SAVE_PREFIX = 'doyunClassics.lastPage.';
+  var LEGACY_SAVE_KEY = 'doyunClassics.lastPage.legacy';
+  var TAB_KEY = 'doyunClassics.tab';
+  var HINT_KEY = 'doyunClassics.flipHintShown';
+  var COVER_LABEL = '';
+  var COVER_TITLE = '';
+  var PAPER_BACK = '#FAF5EA';   // 종이 뒷면 크림색
+
+  /* 처음부터 듣기 리듬:
+     한 쪽을 다 읽으면(HOLD_MS) 그림을 잠시 바라보게 두었다가,
+     종이를 넘기고(FLIP_MS) → 숨을 고른 뒤(GAP_MS) 다음 쪽을 읽는다.
+     마지막 쪽은 END_MS 뒤에 완료 안내를 띄운다. */
+  var HOLD_MS = 1900;
+  var FLIP_MS = 850;
+  var GAP_MS = 400;
+  var END_MS = 2000;
+
+  /* 동물 터치북 반응 타이밍 */
+  var TOUCH_RETURN_MS = 2000;     // 톡 누른 뒤 기본 그림으로 돌아오기까지
+  var AUTO_TOUCH_DELAY_MS = 400;  // 처음부터 듣기: 내레이션이 끝나고 자동 터치 반응까지
+  var BUBBLE_SHOW_MS = 1800;      // 말풍선이 떠 있는 시간
+  var SOUND_TIMEOUT_MS = 3000;    // 동물 소리 ended 가 끊겼을 때의 안전장치
+
+  /* 손으로 넘기기 */
+  var TAP_SLOP = 12;         // px — 이 안의 움직임은 '탭', 넘으면 '드래그'
+  var COMMIT_RATIO = 0.22;   // 화면 너비 대비 이만큼 끌면 넘어간다
+  var FLICK_VELOCITY = 0.45; // px/ms — 짧게 그어도 이보다 빠르면 넘어간다
+  var EDGE_ZONE = 0.16;      // 가장자리 탭 영역(비율)
+
+  /* 종이 말림(Page Curl) 기하:
+     접힘선은 '들린 모서리 C' 와 '가상의 손가락 위치' 의 수직이등분선.
+     n̂ = (cos α, sin α) 는 접힘선에서 모서리 C 쪽을 향하는 단위 법선, s 는 C 에서 접힘선까지의 거리.
+     접힘선: (C - X)·n̂ = s   ⇔   X·n̂ = C·n̂ - s =: c
+     - X·n̂ < c (P 쪽): 아직 평평하게 남은 종이 앞면(F)
+     - X·n̂ > c (C 쪽): 접혀 떨어진 부분(G) → 그 자리에 아래(다음/현재) 페이지가 드러나고,
+       G 를 접힘선에 대해 반사한 오각형이 접혀 말린 종이 뒷면(flap)이 된다. */
+  var TILT_START = 0.62;     // 자동 넘김 시작 기울기(rad) — 오른쪽 아래 모서리 귀퉁이부터
+  var TILT_END = 0.14;       // 자동 넘김 끝 기울기(rad) — 거의 수직에 가까운 접힘선
+  var DRAG_TILT_BASE = 0.12; // 드래그 시작 시 기본 기울기
+  var DRAG_TILT_GROW = 0.32; // 드래그가 깊어질수록 더 기울어짐
+
+  var shelfView = document.getElementById('shelfView');
+  var topicTabs = document.getElementById('topicTabs');
+  var shelfSet = document.getElementById('shelfSet');
+  var readerView = document.getElementById('readerView');
+  var stage = document.getElementById('stage');
+  var pageArea = document.getElementById('pageArea');
+  var baseImg = document.getElementById('baseImg');
+  var coverOverlay = document.getElementById('coverOverlay');
+  var coverOverlayLabel = document.getElementById('coverOverlayLabel');
+  var coverOverlayTitle = document.getElementById('coverOverlayTitle');
+  var curlCanvas = document.getElementById('curlCanvas');
+  var flipHint = document.getElementById('flipHint');
+  var textBand = document.getElementById('textBand');
+  var bodyText = document.getElementById('bodyText');
+  var counter = document.getElementById('counter');
+  var btnPlay = document.getElementById('btnPlay');
+  var playIcon = document.getElementById('playIcon');
+  var playLabel = document.getElementById('playLabel');
+  var btnAuto = document.getElementById('btnAuto');
+  var autoIcon = document.getElementById('autoIcon');
+  var autoLabel = document.getElementById('autoLabel');
+  var autoHint = document.getElementById('autoHint');
+  var btnShelf = document.getElementById('btnShelf');
+  var ending = document.getElementById('ending');
+  var endingText = document.getElementById('endingText');
+  var btnRestart = document.getElementById('btnRestart');
+  var btnEndShelf = document.getElementById('btnEndShelf');
+  var btnEndListen = document.getElementById('btnEndListen');
+  var toastEl = document.getElementById('toast');
+  var voice = document.getElementById('voice');
+  var soundAudio = document.getElementById('soundAudio');
+  var speechBubble = document.getElementById('speechBubble');
+  var speechBubbleText = document.getElementById('speechBubbleText');
+  var touchHint = document.getElementById('touchHint');
+
+  var reduceMotion = false;
+  try { reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches; } catch (e) {}
+
+  var state = { page: 0, playing: false, auto: false };
+  var toastTimer = null;
+  var hintTimer = null;
+  var timerIds = [];
+  var touchState = { active: false, auto: false, soundDone: false };
+  var touchTimer = null;
+  var bubbleTimer = null;
+  var soundPlaying = false;
+
+  /* 종이 말림 상태 */
+  var curl = {
+    active: false, mode: null, dir: 0,
+    sheetIdx: 0, baseIdx: 0,
+    C: { x: 0, y: 0 }, lead: 1,
+    alpha: 0, s: 0,
+    raf: null, ctx: null,
+    W: 0, H: 0, dpr: 1
+  };
+  var drag = null;
+  var hintDone = false;
+  var nowFn = (typeof performance !== 'undefined' && performance.now)
+    ? function () { return performance.now(); }
+    : function () { return Date.now(); };
+
+  function showView(name) {
+    var isShelf = name === 'shelf';
+    shelfView.hidden = !isShelf;
+    readerView.hidden = isShelf;
+    try { window.scrollTo(0, 0); } catch (e) {}
+  }
+
+  function savePage(n) {
+    if (!currentBook) return;
+    try {
+      localStorage.setItem(SAVE_PREFIX + currentBook.id, String(n));
+      if (currentBook.id === 'doyun-born') localStorage.setItem(LEGACY_SAVE_KEY, String(n));  /* 1권 예전 키 호환 */
+    } catch (e) {}
+  }
+
+  function readSaved(bookId, total) {
+    try {
+      var raw = localStorage.getItem(SAVE_PREFIX + bookId);
+      if ((raw === null || raw === '') && bookId === 'doyun-born') raw = localStorage.getItem(LEGACY_SAVE_KEY);
+      if (raw === null || raw === '') return null;
+      var n = parseInt(raw, 10);
+      if (!isFinite(n) || n < 1 || n > total) return null;
+      return n - 1;
+    } catch (e) {
+      return null;
+    }
+  }
+
+  /* ---------- 책장(서점식 나무 선반 + 주제 탭) ---------- */
+
+  var activeSeries = '전체';
+  try {
+    var savedTab = sessionStorage.getItem(TAB_KEY);
+    if (savedTab && SERIES.indexOf(savedTab) >= 0) activeSeries = savedTab;
+  } catch (e) {}
+
+  function shelfCols() {
+    var w = window.innerWidth || 0, h = window.innerHeight || 0;
+    if (w > h) return w >= 860 ? 4 : 3;   /* 태블릿 가로 4권, 폰 가로 3권 */
+    return 2;                              /* 폰 세로 2권 */
+  }
+
+  function findBook(id) {
+    for (var i = 0; i < BOOKS.length; i++) if (BOOKS[i].id === id) return BOOKS[i];
+    return null;
+  }
+
+  function bookMarkText(book) {
+    var p = readSaved(book.id, book.pages.length);
+    return p === null ? '' : (p + 1) + '쪽까지';
+  }
+
+  function makeGhostCard(withText) {
+    var d = document.createElement('div');
+    d.className = 'book-card ghost-card';
+    d.setAttribute('aria-hidden', 'true');
+    var frame = document.createElement('span');
+    frame.className = 'ghost-frame';
+    if (withText) {
+      var spark = document.createElement('span');
+      spark.className = 'ghost-spark';
+      spark.textContent = '✧';
+      var text = document.createElement('span');
+      text.className = 'ghost-text';
+      text.textContent = '곧 새 책이 꽂혀요';
+      frame.appendChild(spark);
+      frame.appendChild(text);
+    }
+    d.appendChild(frame);
+    return d;
+  }
+
+  function makeBookCard(book) {
+    var btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'book-card';
+    btn.setAttribute('data-book', book.id);
+    btn.setAttribute('aria-label', book.title + ' — 표지를 눌러 책 펼치기');
+
+    var cover = document.createElement('span');
+    cover.className = 'book-cover';
+    var img = document.createElement('img');
+    img.src = book.pages[0].img;
+    img.alt = book.pages[0].alt;
+    img.setAttribute('draggable', 'false');
+    cover.appendChild(img);
+
+    if (book.badge) {
+      var badge = document.createElement('span');
+      badge.className = 'book-badge';
+      badge.textContent = book.badge;
+      cover.appendChild(badge);
+    }
+
+    var markText = bookMarkText(book);
+    if (markText) {
+      var mark = document.createElement('span');
+      mark.className = 'book-mark';
+      mark.textContent = markText;
+      cover.appendChild(mark);
+    }
+    btn.appendChild(cover);
+
+    var cap = document.createElement('span');
+    cap.className = 'book-caption';
+    var ser = document.createElement('span');
+    ser.className = 'book-series';
+    ser.textContent = book.coverLabel;
+    var ttl = document.createElement('span');
+    ttl.className = 'book-title';
+    ttl.textContent = book.title;
+    cap.appendChild(ser);
+    cap.appendChild(ttl);
+    btn.appendChild(cap);
+
+    btn.addEventListener('click', function () { openBookById(book.id); });
+    return btn;
+  }
+
+  function renderTabs() {
+    topicTabs.innerHTML = '';
+    for (var i = 0; i < SERIES.length; i++) {
+      var s = SERIES[i];
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'topic-tab';
+      b.setAttribute('role', 'tab');
+      b.setAttribute('aria-selected', s === activeSeries ? 'true' : 'false');
+      b.textContent = s;
+      (function (series) {
+        b.addEventListener('click', function () { selectSeries(series); });
+      })(s);
+      topicTabs.appendChild(b);
+    }
+  }
+
+  function selectSeries(series) {
+    if (activeSeries === series) return;
+    activeSeries = series;
+    try { sessionStorage.setItem(TAB_KEY, series); } catch (e) {}
+    renderShelf();
+  }
+
+  function renderShelf() {
+    renderTabs();
+    shelfSet.innerHTML = '';
+    var list = [];
+    for (var i = 0; i < BOOKS.length; i++) {
+      if (activeSeries === '전체' || BOOKS[i].series === activeSeries) list.push(BOOKS[i]);
+    }
+    if (!list.length) {
+      var empty = document.createElement('div');
+      empty.className = 'tab-empty';
+      var frame = document.createElement('div');
+      frame.className = 'tab-empty-frame';
+      frame.textContent = '곧 새 책이 꽂혀요';
+      empty.appendChild(frame);
+      shelfSet.appendChild(empty);
+      return;
+    }
+    var cols = shelfCols();
+    for (var start = 0; start < list.length; start += cols) {
+      var unit = document.createElement('div');
+      unit.className = 'shelf-unit';
+      var row = document.createElement('div');
+      row.className = 'shelf-row';
+      row.style.setProperty('--cols', String(cols));
+      var end = Math.min(start + cols, list.length);
+      for (var j = start; j < end; j++) row.appendChild(makeBookCard(list[j]));
+      if (end >= list.length) {
+        /* 마지막 선반의 빈 자리에는 다음 책이 꽂힐 점선 자리 */
+        var free = cols - (end - start);
+        for (var g = 0; g < free; g++) row.appendChild(makeGhostCard(g === 0));
+      }
+      unit.appendChild(row);
+      var plank = document.createElement('div');
+      plank.className = 'shelf-plank';
+      plank.setAttribute('aria-hidden', 'true');
+      unit.appendChild(plank);
+      shelfSet.appendChild(unit);
+    }
+  }
+
+  function esc(s) {
+    return s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+  }
+
+  /* 이미지 캐시 — DOM <img> 와 Canvas 가 같은 Image 객체를 쓴다 */
+  var imgCache = {};
+  function getImg(i) {
+    if (i < 0 || i >= PAGES.length) return null;
+    var im = imgCache[i];
+    if (!im) {
+      im = new Image();
+      im.decoding = 'async';
+      im.onload = function () { dropPageBitmaps(); };
+      im.src = PAGES[i].img;
+      imgCache[i] = im;
+    }
+    return im;
+  }
+
+  function preload(i) {
+    getImg(i);
+    getAltImg(i);
+  }
+
+  /* 터치 반응 그림(_b) 캐시 */
+  var altImgCache = {};
+  function getAltImg(i) {
+    if (i < 0 || i >= PAGES.length) return null;
+    var d = PAGES[i];
+    if (!d || !d.altImg) return null;
+    var im = altImgCache[i];
+    if (!im) {
+      im = new Image();
+      im.decoding = 'async';
+      im.src = d.altImg;
+      altImgCache[i] = im;
+    }
+    return im;
+  }
+
+  function toast(msg) {
+    toastEl.textContent = msg;
+    toastEl.hidden = false;
+    if (toastTimer) clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { toastEl.hidden = true; }, 2600);
+  }
+
+  function updatePlayUI() {
+    var playing = state.playing;
+    btnPlay.classList.toggle('playing', playing);
+    btnPlay.setAttribute('aria-pressed', playing ? 'true' : 'false');
+    playIcon.textContent = playing ? '⏸' : '▶';
+    playLabel.textContent = playing ? '멈춤' : '읽어주기';
+    autoHint.hidden = !state.auto;
+  }
+
+  function updateAutoUI() {
+    var on = state.auto;
+    btnAuto.setAttribute('aria-pressed', on ? 'true' : 'false');
+    autoIcon.textContent = on ? '⏹' : '▶';
+    autoLabel.textContent = on ? '멈춤' : '처음부터 듣기';
+    autoHint.hidden = !on;
+  }
+
+  /* ---------- 예약 타이머 (자동 넘김·완료 안내) ---------- */
+
+  function clearAutoTimers() {
+    for (var i = 0; i < timerIds.length; i++) clearTimeout(timerIds[i]);
+    timerIds = [];
+  }
+
+  function autoTimer(fn, ms) {
+    var id = setTimeout(function () {
+      var at = timerIds.indexOf(id);
+      if (at >= 0) timerIds.splice(at, 1);
+      fn();
+    }, ms);
+    timerIds.push(id);
+    return id;
+  }
+
+  /* ---------- 소리 ---------- */
+
+  function stopAudio() {
+    stopSound();
+    try { voice.pause(); } catch (e) {}
+    if (voice.getAttribute('src')) {
+      voice.removeAttribute('src');
+      try { voice.load(); } catch (e) {}
+    }
+    if (state.playing) {
+      state.playing = false;
+      updatePlayUI();
+      updateAutoUI();
+    }
+  }
+
+  /* ---------- 동물 터치 반응 (톡 누르면 고개 들고 울어요) ---------- */
+
+  function stopSound() {
+    soundPlaying = false;
+    try { soundAudio.pause(); } catch (e) {}
+    if (soundAudio.getAttribute('src')) {
+      soundAudio.removeAttribute('src');
+      try { soundAudio.load(); } catch (e) {}
+    }
+  }
+
+  function hideBubble() {
+    if (bubbleTimer) { clearTimeout(bubbleTimer); bubbleTimer = null; }
+    speechBubble.classList.remove('on');
+    speechBubble.hidden = true;
+  }
+
+  function showBubble(text) {
+    if (!text) return;
+    if (bubbleTimer) { clearTimeout(bubbleTimer); bubbleTimer = null; }
+    speechBubbleText.textContent = text;
+    speechBubble.hidden = false;
+    speechBubble.classList.remove('on');
+    void speechBubble.offsetWidth;
+    speechBubble.classList.add('on');
+    bubbleTimer = setTimeout(function () {
+      bubbleTimer = null;
+      speechBubble.classList.remove('on');
+      speechBubble.hidden = true;
+    }, BUBBLE_SHOW_MS);
+  }
+
+  function playSound(src) {
+    stopSound();
+    if (!src) return;
+    soundPlaying = true;
+    soundAudio.src = src;
+    var p = null;
+    try { p = soundAudio.play(); } catch (e) { p = null; }
+    if (p && typeof p.catch === 'function') {
+      p.catch(function () { if (soundPlaying) onSoundDone(); });
+    }
+  }
+
+  function updateTouchHint() {
+    var d = PAGES[state.page];
+    var show = !!(d && d.altImg) && !touchState.active && !curl.active && !readerView.hidden;
+    touchHint.hidden = !show;
+  }
+
+  /* 터치 반응을 원래 그림·조용한 상태로 되돌린다 (타이머·소리·말풍선 모두 정리) */
+  function clearTouchReaction() {
+    if (touchTimer) { clearTimeout(touchTimer); touchTimer = null; }
+    var wasActive = touchState.active;
+    touchState.active = false;
+    touchState.auto = false;
+    touchState.soundDone = false;
+    stopSound();
+    hideBubble();
+    baseImg.classList.remove('touch-pop');
+    baseImg.classList.remove('touch-settle');
+    if (wasActive) {
+      var d = PAGES[state.page];
+      if (d && d.altImg && baseImg.getAttribute('src') === d.altImg) {
+        baseImg.setAttribute('src', d.img);
+        baseImg.alt = d.alt;
+        void baseImg.offsetWidth;
+        baseImg.classList.add('touch-settle');
+      }
+    }
+    updateTouchHint();
+  }
+
+  /* mode: 'manual' = 손가락 톡 (2초 뒤 기본 그림 복귀), 'auto' = 처음부터 듣기 자동 반응 */
+  function triggerTouchReaction(mode) {
+    if (curl.active) return false;
+    var d = PAGES[state.page];
+    if (!d || !d.altImg) return false;
+    if (mode === 'auto') {
+      if (!state.auto) return false;
+    } else if (state.auto) {
+      return false;
+    }
+    if (mode !== 'auto' && state.playing) stopAudio();
+
+    if (touchTimer) { clearTimeout(touchTimer); touchTimer = null; }
+    touchState.active = true;
+    touchState.auto = (mode === 'auto');
+    touchState.soundDone = false;
+
+    baseImg.setAttribute('src', d.altImg);
+    baseImg.alt = d.altAlt || d.alt;
+    baseImg.classList.remove('touch-settle');
+    baseImg.classList.remove('touch-pop');
+    void baseImg.offsetWidth;
+    baseImg.classList.add('touch-pop');
+
+    showBubble(d.soundText);
+    playSound(resolveAudio(d.sound));
+    updateTouchHint();
+
+    if (mode !== 'auto') {
+      touchTimer = setTimeout(function () {
+        touchTimer = null;
+        clearTouchReaction();
+      }, TOUCH_RETURN_MS);
+    }
+    return true;
+  }
+
+  /* 처음부터 듣기: 자동 터치 반응의 동물 소리가 끝나면(또는 안전 시간이 지나면) 이어 간다 */
+  function onSoundDone() {
+    if (!touchState.active || !touchState.auto || !state.auto) return;
+    if (touchState.soundDone || !soundPlaying) return;
+    soundPlaying = false;
+    touchState.soundDone = true;
+    clearAutoTimers();
+    if (state.page < PAGES.length - 1) {
+      autoTimer(function () {
+        if (!state.auto) return;
+        clearTouchReaction();
+        var started = startFlipAnim(1, function () {
+          if (!state.auto) return;
+          autoTimer(function () {
+            if (!state.auto) return;
+            playCurrent();
+          }, GAP_MS);
+        });
+        if (!started) showEnding();
+      }, HOLD_MS);
+    } else {
+      autoTimer(function () {
+        if (!state.auto) return;
+        showEnding();
+      }, END_MS);
+    }
+  }
+
+  function playCurrent() {
+    if (touchState.active) clearTouchReaction();
+    stopAudio();
+    var d = PAGES[state.page];
+    state.playing = true;
+    updatePlayUI();
+    updateAutoUI();
+    voice.src = resolveAudio(d.audio);
+    var p = null;
+    try { p = voice.play(); } catch (e) { p = null; }
+    if (p && typeof p.catch === 'function') {
+      p.catch(function () {
+        if (state.playing) {
+          state.playing = false;
+          state.auto = false;
+          clearAutoTimers();
+          updatePlayUI();
+          updateAutoUI();
+          toast('소리를 재생할 수 없어요. 다시 눌러 주세요.');
+        }
+      });
+    }
+  }
+
+  /* ---------- 쪽 그리기 ---------- */
+
+  function showLayerPage(imgEl, overlayEl, index) {
+    var d = PAGES[index];
+    if (imgEl.getAttribute('src') !== d.img) imgEl.setAttribute('src', d.img);
+    imgEl.alt = d.alt;
+    imgEl.classList.remove('touch-pop');
+    imgEl.classList.remove('touch-settle');
+    overlayEl.hidden = !d.cover;
+  }
+
+  function render(index, animate) {
+    var d = PAGES[index];
+
+    showLayerPage(baseImg, coverOverlay, index);
+
+    if (d.cover) {
+      bodyText.classList.add('is-cover');
+      bodyText.textContent = COVER_LABEL;
+    } else {
+      bodyText.classList.remove('is-cover');
+      bodyText.innerHTML = d.lines.map(esc).join('<br>');
+    }
+    if (animate && !reduceMotion) {
+      bodyText.classList.remove('rise');
+      void bodyText.offsetWidth;
+      bodyText.classList.add('rise');
+    }
+
+    counter.textContent = (index + 1) + ' / ' + PAGES.length;
+
+    preload(index + 1);
+    preload(index - 1);
+
+    updatePlayUI();
+    updateAutoUI();
+    updateTouchHint();
+  }
+
+  /* ---------- 종이 말림(Page Curl) 캔버스 엔진 ---------- */
+
+  var pageCache = {};        // "idx|WxH@dpr|view" → 페이지 한 장을 통째로 그려 둔 offscreen canvas
+  var metricsCache = null;   // 본문 띠 치수 (뷰포트 크기가 바뀌면 다시 잰다)
+  var coverMetricsCache = null;
+  var mqPortrait = null, mqShortLand = null;
+  try { mqPortrait = window.matchMedia('(max-aspect-ratio: 1/1)'); } catch (e) {}
+  try { mqShortLand = window.matchMedia('(orientation: landscape) and (max-height: 520px)'); } catch (e) {}
+
+  function isWideLayout() { return mqPortrait ? !mqPortrait.matches : (window.innerWidth > window.innerHeight); }
+  function isShortLand() { return mqShortLand ? mqShortLand.matches : (isWideLayout() && window.innerHeight <= 520); }
+  function clampNum(v, lo, hi) { return v < lo ? lo : (v > hi ? hi : v); }
+  function easeInOutCubic(t) { return t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2; }
+
+  function viewKey() {
+    return window.innerWidth + 'x' + window.innerHeight + '|' + (isWideLayout() ? 'w' : 'p');
+  }
+
+  function dropPageBitmaps() { pageCache = {}; }
+  function dropMetrics() { metricsCache = null; coverMetricsCache = null; }
+
+  function updateAreaMetrics() {
+    dropMetrics();
+    dropPageBitmaps();
+    if (curl.active && curl.mode !== 'drag') cancelCurl();
+  }
+
+  /* ---------- 본문 띠·글씨 치수 ---------- */
+
+  function paperMetrics(W, H) {
+    var key = viewKey() + '|' + W + 'x' + H;
+    if (metricsCache && metricsCache.key === key) return metricsCache;
+    var m = { key: key, wide: isWideLayout(), vw: window.innerWidth / 100 };
+    m.shortLand = isShortLand();
+    if (m.wide) {
+      var bs = getComputedStyle(textBand);
+      m.padT = parseFloat(bs.paddingTop) || 0;
+      m.padB = parseFloat(bs.paddingBottom) || 0;
+      m.padL = parseFloat(bs.paddingLeft) || 0;
+      m.padR = parseFloat(bs.paddingRight) || 0;
+      m.gap = parseFloat(bs.columnGap);
+      if (!isFinite(m.gap)) m.gap = parseFloat(bs.gap) || 0;
+      var br = btnPlay.getBoundingClientRect();
+      m.btnW = br.width || 140;
+      m.btnH = br.height || 52;
+      var bcs = getComputedStyle(btnPlay);
+      m.btnFont = (bcs.fontWeight || '400') + ' ' + bcs.fontSize + ' ' + bcs.fontFamily;
+      m.btnBg = state.playing ? '#7A4318' : '#9A5B22';
+    }
+    metricsCache = m;
+    return m;
+  }
+
+  /* .body-text / .body-text.is-cover 규칙(가로 레이아웃)과 같은 값 */
+  function textStyleFor(cover, m) {
+    var shortLand = m.shortLand, vw = m.vw;
+    var fs, weight = 500, color = '#34200E';
+    if (cover) { fs = clampNum(15, 1.7 * vw, 20); weight = 400; color = '#7A4A1E'; }
+    else { fs = shortLand ? clampNum(16, 2.3 * vw, 21) : clampNum(20, 2.6 * vw, 34); }
+    var lh = fs * (shortLand ? 1.45 : 1.55);
+    return { fs: fs, lh: lh, weight: weight, color: color };
+  }
+
+  function fontSpec(st) {
+    return st.weight + ' ' + st.fs.toFixed(2) + 'px Hahmlet, serif';
+  }
+
+  /* word-break: keep-all — 띄어쓰기에서 줄을 바꾸고, 한 낱말이 한 줄보다 길 때만 글자 단위로 나눈다 */
+  function wrapLines(ctx, srcLines, maxW) {
+    var out = [];
+    for (var li = 0; li < srcLines.length; li++) {
+      var words = String(srcLines[li]).split(' ');
+      var cur = '';
+      for (var wi = 0; wi < words.length; wi++) {
+        var word = words[wi];
+        var test = cur ? cur + ' ' + word : word;
+        if (ctx.measureText(test).width <= maxW) {
+          cur = test;
+        } else {
+          if (cur) { out.push(cur); cur = ''; }
+          if (ctx.measureText(word).width > maxW) {
+            var chunk = '';
+            for (var ci = 0; ci < word.length; ci++) {
+              var ch = word.charAt(ci);
+              if (chunk && ctx.measureText(chunk + ch).width > maxW) { out.push(chunk); chunk = ch; }
+              else chunk += ch;
+            }
+            cur = chunk;
+          } else {
+            cur = word;
+          }
+        }
+      }
+      out.push(cur);
+    }
+    return out;
+  }
+
+  function roundedRect(ctx, x, y, w, h, r) {
+    r = Math.min(r, w / 2, h / 2);
+    ctx.moveTo(x + r, y);
+    ctx.arcTo(x + w, y, x + w, y + h, r);
+    ctx.arcTo(x + w, y + h, x, y + h, r);
+    ctx.arcTo(x, y + h, x, y, r);
+    ctx.arcTo(x, y, x + w, y, r);
+    ctx.closePath();
+  }
+
+  /* ---------- 페이지 한 장을 통째로(그림 + 본문 띠 + 글씨 + 표지 제목) 비트맵으로 ---------- */
+
+  function drawCoverImage(ctx, im, W, H) {
+    if (im && im.complete && im.naturalWidth) {
+      var iw = im.naturalWidth, ih = im.naturalHeight;
+      var sc = Math.max(W / iw, H / ih);
+      var dw = iw * sc, dh = ih * sc;
+      ctx.drawImage(im, (W - dw) / 2, (H - dh) / 2, dw, dh);
+    } else {
+      ctx.fillStyle = '#E6CDA4';
+      ctx.fillRect(0, 0, W, H);
+    }
+  }
+
+  function getCoverMetrics(W, H) {
+    var key = viewKey() + '|' + W + 'x' + H;
+    if (coverMetricsCache && coverMetricsCache.key === key) return coverMetricsCache;
+    var wasHidden = coverOverlay.hidden;
+    coverOverlay.hidden = false;              // 같은 작업 안에서 재고 바로 되돌리므로 화면에는 그려지지 않는다
+    var pr = pageArea.getBoundingClientRect();
+    var lab = coverOverlay.querySelector('.cover-overlay-label');
+    var ttl = coverOverlay.querySelector('.cover-overlay-title');
+    var lr = lab.getBoundingClientRect(), tr = ttl.getBoundingClientRect();
+    var ls = getComputedStyle(lab), ts = getComputedStyle(ttl);
+    coverMetricsCache = {
+      key: key,
+      label: {
+        cx: lr.left + lr.width / 2 - pr.left, cy: lr.top + lr.height / 2 - pr.top,
+        font: (ls.fontWeight || '400') + ' ' + ls.fontSize + ' ' + ls.fontFamily, color: ls.color
+      },
+      title: {
+        cx: tr.left + tr.width / 2 - pr.left, cy: tr.top + tr.height / 2 - pr.top,
+        font: (ts.fontWeight || '400') + ' ' + ts.fontSize + ' ' + ts.fontFamily, color: ts.color
+      }
+    };
+    coverOverlay.hidden = wasHidden;
+    return coverMetricsCache;
+  }
+
+  function drawBand(ctx, W, H, idx, m) {
+    var d = PAGES[idx];
+    var st = textStyleFor(!!d.cover, m);
+    ctx.font = fontSpec(st);
+    var lines = d.cover ? [COVER_LABEL] : d.lines;
+    var availW = W - m.padL - m.padR - m.gap - m.btnW;
+    var textW = Math.max(40, Math.min(availW, 27 * st.fs));
+    var wrapped = wrapLines(ctx, lines, textW);
+    var textH = wrapped.length * st.lh;
+    var contentH = Math.max(textH, m.btnH);
+    var bandH = m.padT + contentH + m.padB;
+
+    if (bandH < H) {
+      var g = ctx.createLinearGradient(0, H, 0, H - bandH);
+      g.addColorStop(0, 'rgba(255,248,235,0.97)');
+      g.addColorStop(0.55, 'rgba(255,248,235,0.94)');
+      g.addColorStop(0.78, 'rgba(255,248,235,0.76)');
+      g.addColorStop(1, 'rgba(255,248,235,0)');
+      ctx.fillStyle = g;
+      ctx.fillRect(0, H - bandH, W, bandH);
+    }
+
+    // 본문 글씨 — DOM 띠와 같은 위치·줄 간격으로 종이 위에 인쇄된 것처럼
+    ctx.save();
+    ctx.textAlign = 'left';
+    ctx.textBaseline = 'middle';
+    ctx.fillStyle = st.color;
+    ctx.shadowColor = 'rgba(255,251,240,0.6)';
+    ctx.shadowOffsetY = 1;
+    ctx.shadowBlur = 0;
+    var textTop = H - m.padB - textH;
+    for (var i = 0; i < wrapped.length; i++) {
+      ctx.fillText(wrapped[i], m.padL, textTop + st.lh * (i + 0.5));
+    }
+    ctx.restore();
+
+    // 읽어주기 버튼 — 캔버스가 덮는 동안에도 제자리에 그대로 있는 것처럼 같은 자리에 그린다
+    var bx = W - m.padR - m.btnW, by = H - m.padB - m.btnH;
+    ctx.save();
+    ctx.fillStyle = m.btnBg;
+    ctx.beginPath();
+    roundedRect(ctx, bx, by, m.btnW, m.btnH, m.btnH / 2);
+    ctx.fill();
+    ctx.font = m.btnFont;
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+    ctx.fillStyle = '#FFF7E7';
+    ctx.fillText(playIcon.textContent + '  ' + playLabel.textContent, bx + m.btnW / 2, by + m.btnH / 2 + 1);
+    ctx.restore();
+  }
+
+  function buildPageBitmap(idx, W, H, dpr) {
+    var cv = document.createElement('canvas');
+    cv.width = Math.max(1, Math.round(W * dpr));
+    cv.height = Math.max(1, Math.round(H * dpr));
+    var c = cv.getContext('2d');
+    c.setTransform(dpr, 0, 0, dpr, 0, 0);
+    // 지금 화면에 떠 있는 쪽은 이미 로드·디코드된 DOM <img> 를 그대로 쓴다
+    var im = (idx === state.page && baseImg.complete && baseImg.naturalWidth) ? baseImg : getImg(idx);
+    drawCoverImage(c, im, W, H);
+    var m = paperMetrics(W, H);
+    if (m.wide) drawBand(c, W, H, idx, m);
+    if (PAGES[idx].cover) {
+      var cm = getCoverMetrics(W, H);
+      c.save();
+      c.textAlign = 'center';
+      c.textBaseline = 'middle';
+      c.shadowColor = 'rgba(80,44,10,0.75)';
+      c.shadowBlur = 12;
+      c.shadowOffsetY = 3;
+      c.fillStyle = cm.label.color;
+      c.font = cm.label.font;
+      c.fillText(COVER_LABEL, cm.label.cx, cm.label.cy);
+      c.fillStyle = cm.title.color;
+      c.font = cm.title.font;
+      c.fillText(COVER_TITLE, cm.title.cx, cm.title.cy);
+      c.restore();
+    }
+    return cv;
+  }
+
+  function getPageBitmap(idx) {
+    var m = paperMetrics(curl.W, curl.H);
+    var key = idx + '|' + curl.W + 'x' + curl.H + '@' + curl.dpr + '|' + m.key;
+    if (pageCache[key]) return pageCache[key];
+    var count = 0, k;
+    for (k in pageCache) { if (Object.prototype.hasOwnProperty.call(pageCache, k)) count++; }
+    if (count > 5) pageCache = {};
+    var cv = buildPageBitmap(idx, curl.W, curl.H, curl.dpr);
+    pageCache[key] = cv;
+    return cv;
+  }
+
+  /* ---------- 접힘선 기하 (반평면 클리핑 + 반사) ---------- */
+
+  function rectPoly(W, H) {
+    return [{ x: 0, y: 0 }, { x: W, y: 0 }, { x: W, y: H }, { x: 0, y: H }];
+  }
+
+  /* 서덜랜드–호지먼 반평면 클리핑: nx*x + ny*y - c ≤ 0 (keepLE) 또는 ≥ 0 */
+  function clipHalf(poly, nx, ny, c, keepLE) {
+    var out = [];
+    var n = poly.length;
+    if (n < 3) return out;
+    var EPS = 1e-6;
+    for (var i = 0; i < n; i++) {
+      var a = poly[i], b = poly[(i + 1) % n];
+      var fa = nx * a.x + ny * a.y - c;
+      var fb = nx * b.x + ny * b.y - c;
+      var ina = keepLE ? (fa <= EPS) : (fa >= -EPS);
+      var inb = keepLE ? (fb <= EPS) : (fb >= -EPS);
+      if (ina) out.push(a);
+      if (ina !== inb) {
+        var den = fa - fb;
+        if (Math.abs(den) > 1e-12) {
+          var t = fa / den;
+          if (isFinite(t)) {
+            var px = a.x + (b.x - a.x) * t, py = a.y + (b.y - a.y) * t;
+            if (isFinite(px) && isFinite(py)) out.push({ x: px, y: py });
+          }
+        }
+      }
+    }
+    // 이웃한 중복점 정리
+    var clean = [];
+    for (var j = 0; j < out.length; j++) {
+      var q = out[j];
+      var prev = clean.length ? clean[clean.length - 1] : null;
+      if (!prev || Math.abs(prev.x - q.x) > 0.01 || Math.abs(prev.y - q.y) > 0.01) clean.push(q);
+    }
+    if (clean.length > 1) {
+      var f0 = clean[0], fl = clean[clean.length - 1];
+      if (Math.abs(f0.x - fl.x) <= 0.01 && Math.abs(f0.y - fl.y) <= 0.01) clean.pop();
+    }
+    return clean;
+  }
+
+  function polyArea(poly) {
+    if (!poly || poly.length < 3) return 0;
+    var a = 0;
+    for (var i = 0; i < poly.length; i++) {
+      var p = poly[i], q = poly[(i + 1) % poly.length];
+      a += p.x * q.y - q.x * p.y;
+    }
+    return Math.abs(a) / 2;
+  }
+
+  function tracePoly(ctx, poly) {
+    ctx.beginPath();
+    ctx.moveTo(poly[0].x, poly[0].y);
+    for (var i = 1; i < poly.length; i++) ctx.lineTo(poly[i].x, poly[i].y);
+    ctx.closePath();
+  }
+
+  /* 접힘선에 대한 반사: X' = X - 2 (X·n - c) n */
+  function reflectPoint(p, nx, ny, c) {
+    var d = p.x * nx + p.y * ny - c;
+    return { x: p.x - 2 * d * nx, y: p.y - 2 * d * ny };
+  }
+  function applyReflect(ctx, nx, ny, c) {
+    ctx.transform(1 - 2 * nx * nx, -2 * nx * ny, -2 * nx * ny, 1 - 2 * ny * ny, 2 * c * nx, 2 * c * ny);
+  }
+
+  /* 모서리 C=(W, 0|H) 와 기울기 α 에서 페이지 전체가 접히는 데 필요한 s */
+  function sMax(alpha) {
+    var a = Math.abs(alpha);
+    return curl.W * Math.cos(a) + curl.H * Math.sin(a);
+  }
+
+  /* ---------- 캔버스 크기 · 프레임 그리기 ---------- */
+
+  function ensureCanvas() {
+    var pr = pageArea.getBoundingClientRect();
+    var sr = stage.getBoundingClientRect();
+    var W = Math.round(pr.width), H = Math.round(pr.height);
+    if (W < 2 || H < 2) return false;
+    var dpr = Math.min(2, Math.max(1, window.devicePixelRatio || 1));
+    curl.W = W; curl.H = H; curl.dpr = dpr;
+    curlCanvas.style.left = Math.round(pr.left - sr.left) + 'px';
+    curlCanvas.style.top = Math.round(pr.top - sr.top) + 'px';
+    curlCanvas.style.width = W + 'px';
+    curlCanvas.style.height = H + 'px';
+    var pw = Math.round(W * dpr), ph = Math.round(H * dpr);
+    if (curlCanvas.width !== pw) curlCanvas.width = pw;
+    if (curlCanvas.height !== ph) curlCanvas.height = ph;
+    curl.ctx = curlCanvas.getContext('2d');
+    return !!curl.ctx;
+  }
+
+  function drawCurl() {
+    var ctx = curl.ctx;
+    if (!ctx) return;
+    var W = curl.W, H = curl.H;
+    ctx.setTransform(curl.dpr, 0, 0, curl.dpr, 0, 0);
+    ctx.globalAlpha = 1;
+    ctx.globalCompositeOperation = 'source-over';
+    ctx.shadowColor = 'rgba(0,0,0,0)';
+    ctx.shadowBlur = 0; ctx.shadowOffsetX = 0; ctx.shadowOffsetY = 0;
+
+    var baseCv = getPageBitmap(curl.baseIdx);
+    var sheetCv = getPageBitmap(curl.sheetIdx);
+
+    // 0) 아래(다음/현재) 페이지를 화면 가득
+    ctx.drawImage(baseCv, 0, 0, W, H);
+
+    var al = clampNum(curl.alpha, -1.15, 1.15);
+    var nx = Math.cos(al), ny = Math.sin(al);
+    var s = Math.max(0, curl.s);
+    var c = curl.C.x * nx + curl.C.y * ny - s;   // 접힘선: X·n = c
+    var R = rectPoly(W, H);
+    var F = clipHalf(R, nx, ny, c, true);        // 아직 평평하게 남은 앞면 (P 쪽)
+    var G = clipHalf(R, nx, ny, c, false);       // 접혀 떨어진 부분 (C 쪽)
+    var ax = curl.C.x - s * nx, ay = curl.C.y - s * ny;   // 접힘선 위의 한 점
+
+    // 1) 접힘선을 따라 아래 페이지 위로 퍼지는 드롭 섀도우
+    if (s > 1 && polyArea(G) > 0.5) {
+      ctx.save();
+      tracePoly(ctx, G); ctx.clip();
+      var L = Math.min(90, Math.max(14, s * 0.5));
+      var a0 = 0.5 * clampNum(s / 80, 0.15, 1);
+      var gs = ctx.createLinearGradient(ax, ay, ax + nx * L, ay + ny * L);
+      gs.addColorStop(0, 'rgba(52,28,6,' + a0.toFixed(3) + ')');
+      gs.addColorStop(0.35, 'rgba(52,28,6,' + (a0 * 0.55).toFixed(3) + ')');
+      gs.addColorStop(1, 'rgba(52,28,6,0)');
+      ctx.fillStyle = gs;
+      ctx.fillRect(0, 0, W, H);
+      ctx.restore();
+    }
+
+    // 2) 펴져 있는 종이 앞면 (그림 + 본문 띠 + 글씨)
+    if (polyArea(F) > 0.5) {
+      ctx.save();
+      tracePoly(ctx, F); ctx.clip();
+      ctx.drawImage(sheetCv, 0, 0, W, H);
+      ctx.restore();
+    }
+
+    // 3) 접혀 말린 종이 뒷면(flap) = G 를 접힘선에 대해 반사한 조각
+    if (s > 1 && polyArea(G) > 0.5) {
+      var flap = [];
+      var span = 0;
+      for (var i = 0; i < G.length; i++) {
+        var p = reflectPoint(G[i], nx, ny, c);
+        if (!isFinite(p.x) || !isFinite(p.y)) continue;
+        flap.push(p);
+        var dist = c - (p.x * nx + p.y * ny);
+        if (dist > span) span = dist;
+      }
+      if (flap.length >= 3 && span > 0.5) {
+        // 3a) flap 이 평평한 앞면 위에 드리우는 그림자
+        ctx.save();
+        tracePoly(ctx, F); ctx.clip();
+        ctx.shadowColor = 'rgba(40,22,4,0.5)';
+        ctx.shadowBlur = 14;
+        ctx.shadowOffsetX = 4;
+        ctx.shadowOffsetY = 6;
+        ctx.fillStyle = PAPER_BACK;
+        tracePoly(ctx, flap);
+        ctx.fill();
+        ctx.restore();
+
+        // 3b) flap 본체: 크림 종이 뒷면 + 은은한 거울 반전 그림 + 곡면 그늘/하이라이트
+        ctx.save();
+        tracePoly(ctx, flap); ctx.clip();
+        ctx.fillStyle = PAPER_BACK;
+        ctx.fillRect(0, 0, W, H);
+        ctx.save();
+        ctx.globalAlpha = 0.13;
+        applyReflect(ctx, nx, ny, c);
+        ctx.drawImage(sheetCv, 0, 0, W, H);
+        ctx.restore();
+        var fx = ax - nx * span, fy = ay - ny * span;
+        var gb = ctx.createLinearGradient(ax, ay, fx, fy);
+        gb.addColorStop(0, 'rgba(110,70,30,0.16)');
+        gb.addColorStop(0.55, 'rgba(255,250,238,0.06)');
+        gb.addColorStop(1, 'rgba(140,95,50,0.14)');
+        ctx.fillStyle = gb;
+        ctx.fillRect(0, 0, W, H);
+        var rollW = Math.min(span, 110);
+        var rx = ax - nx * rollW, ry = ay - ny * rollW;
+        var gr = ctx.createLinearGradient(ax, ay, rx, ry);
+        gr.addColorStop(0, 'rgba(70,42,14,0.48)');
+        gr.addColorStop(0.28, 'rgba(255,252,240,0.52)');
+        gr.addColorStop(0.62, 'rgba(255,250,236,0.12)');
+        gr.addColorStop(1, 'rgba(255,250,236,0)');
+        ctx.fillStyle = gr;
+        ctx.fillRect(0, 0, W, H);
+        ctx.restore();
+      }
+    }
+  }
+
+  /* ---------- 넘김 시작 · 끝 · 확정 ---------- */
+
+  function beginCurl(dir, startY, forAnim) {
+    var to = state.page + dir;
+    if (to < 0 || to >= PAGES.length) return false;
+    if (!ensureCanvas()) return false;
+    var H = curl.H;
+    curl.dir = dir;
+    if (dir > 0) { curl.sheetIdx = state.page; curl.baseIdx = to; }
+    else { curl.sheetIdx = to; curl.baseIdx = state.page; }
+    var top = !forAnim && startY < H * 0.38;
+    curl.C = { x: curl.W, y: top ? 0 : H };
+    curl.lead = top ? -1 : 1;
+    if (forAnim && dir > 0) {
+      /* 앞으로 넘기는 자동 넘김은 시작 기울기(TILT_START)에서 그대로 이어 그린다 — 첫 프레임 튐 방지 */
+      curl.alpha = TILT_START;
+      curl.s = 0;
+    } else {
+      curl.alpha = curl.lead * TILT_END;
+      curl.s = dir < 0 ? sMax(curl.alpha) : 0;   /* 뒤로 넘기기는 '완전히 접힌'(= 현재 쪽) 상태에서 시작 */
+    }
+    curl.active = true;
+    curlCanvas.hidden = false;
+    drawCurl();
+    return true;
+  }
+
+  function endCurl() {
+    if (curl.raf) { cancelAnimationFrame(curl.raf); curl.raf = null; }
+    curlCanvas.hidden = true;
+    curl.active = false;
+    curl.mode = null;
+    curl.dir = 0;
+    curl.s = 0;
+  }
+
+  /* 넘김을 취소하고 원래 쪽 그대로 (DOM 이 이미 현재 쪽을 보여 주고 있다) */
+  function cancelCurl() {
+    if (!curl.active) return;
+    endCurl();
+    showLayerPage(baseImg, coverOverlay, state.page);
+  }
+
+  /* 넘김을 확정: 도착 쪽을 현재 쪽으로 */
+  function commitCurl() {
+    if (!curl.active) return;
+    var to = curl.dir > 0 ? curl.baseIdx : curl.sheetIdx;
+    endCurl();
+    state.page = to;
+    ending.hidden = true;
+    render(to, true);
+    savePage(to + 1);
+  }
+
+  function animateCurl(dur, frameFn, doneFn) {
+    if (curl.raf) { cancelAnimationFrame(curl.raf); curl.raf = null; }
+    var t0 = null;
+    function step(now) {
+      if (t0 === null) t0 = now;
+      var k = dur <= 0 ? 1 : (now - t0) / dur;
+      if (!(k >= 0)) k = 0;
+      if (k > 1) k = 1;
+      frameFn(easeInOutCubic(k));
+      if (k < 1) curl.raf = requestAnimationFrame(step);
+      else { curl.raf = null; doneFn(); }
+    }
+    curl.raf = requestAnimationFrame(step);
+  }
+
+  /* 버튼 없이(키보드·가장자리 탭·자동 넘김) 한 쪽 넘기기 — 손으로 모서리를 넘기는 것과 같은 궤적
+     '애니메이션 줄이기' 설정과 관계없이 항상 종이 말림을 재생한다 (동규 님 요청) */
+  function startFlipAnim(dir, onDone) {
+    if (curl.active) return false;
+    var to = state.page + dir;
+    if (to < 0 || to >= PAGES.length) return false;
+    if (state.playing) stopAudio();
+    if (touchState.active) clearTouchReaction();
+    hideFlipHint();
+
+    if (!beginCurl(dir, 0, true)) return false;
+    curl.mode = 'anim';
+    var dur = dir > 0 ? FLIP_MS : Math.round(FLIP_MS * 0.8);
+    animateCurl(dur, function (e) {
+      if (dir > 0) {
+        curl.alpha = TILT_START + (TILT_END - TILT_START) * e;
+        curl.s = sMax(curl.alpha) * e;
+      } else {
+        curl.alpha = TILT_END + (TILT_START - TILT_END) * e;
+        curl.s = sMax(curl.alpha) * (1 - e);
+      }
+      drawCurl();
+    }, function () {
+      commitCurl();
+      if (onDone) onDone();
+    });
+    return true;
+  }
+
+  /* 드래그를 손에서 놓았을 때: 끝까지 넘기거나 제자리로 되돌린다 */
+  function settleDragCurl(commit) {
+    if (!curl.active) return;
+    curl.mode = 'settle';
+    var dir = curl.dir;
+    var a0 = curl.alpha, s0 = curl.s;
+    var full0 = Math.max(1, sMax(a0));
+    var frac = clampNum(s0 / full0, 0, 1);
+
+    if (dir > 0) {
+      if (commit) {
+        var durF = Math.max(220, FLIP_MS * 0.85 * (1 - frac) + 100);
+        animateCurl(durF, function (e) {
+          curl.alpha = a0 + (TILT_END - a0) * e;
+          curl.s = s0 + (sMax(curl.alpha) - s0) * e;
+          drawCurl();
+        }, function () { commitCurl(); });
+      } else {
+        var durB = Math.max(160, 260 * frac + 110);
+        animateCurl(durB, function (e) {
+          curl.alpha = a0;
+          curl.s = s0 * (1 - e);
+          drawCurl();
+        }, function () { cancelCurl(); });
+      }
+    } else {
+      if (commit) {
+        var durC = Math.max(190, FLIP_MS * 0.75 * frac + 90);
+        animateCurl(durC, function (e) {
+          curl.alpha = a0 + (curl.lead * TILT_START - a0) * e;
+          curl.s = s0 * (1 - e);
+          drawCurl();
+        }, function () { commitCurl(); });
+      } else {
+        var durD = Math.max(160, 280 * (1 - frac) + 110);
+        animateCurl(durD, function (e) {
+          curl.alpha = a0;
+          curl.s = s0 + (sMax(a0) - s0) * e;
+          drawCurl();
+        }, function () { cancelCurl(); });
+      }
+    }
+  }
+
+  /* ---------- 손가락/포인터 끌기 ---------- */
+
+  function onPointerDown(e) {
+    if (readerView.hidden || !ending.hidden) return;
+    if (e.button !== undefined && e.button !== 0) return;
+    if (curl.active) return;
+    if (state.auto) { stopAuto(); return; }   /* 듣는 중이면 화면 터치로 멈춤 */
+    drag = {
+      id: e.pointerId,
+      x0: e.clientX, y0: e.clientY,
+      t0: nowFn(),
+      lastX: e.clientX, lastT: nowFn(),
+      vel: 0,
+      mode: 'pending',
+      dir: 0
+    };
+  }
+
+  function onPointerMove(e) {
+    if (!drag || e.pointerId !== drag.id) return;
+    var x = e.clientX, y = e.clientY;
+    var now = nowFn();
+
+    if (drag.mode === 'dead') return;
+
+    var dx = x - drag.x0;
+    var dy = y - drag.y0;
+
+    if (drag.mode === 'pending') {
+      if (Math.abs(dx) < TAP_SLOP && Math.abs(dy) < TAP_SLOP) return;
+      if (Math.abs(dy) > Math.abs(dx) * 1.15) { drag.mode = 'dead'; return; }
+      var dir = dx < 0 ? 1 : -1;
+      if ((dir > 0 && state.page >= PAGES.length - 1) || (dir < 0 && state.page <= 0)) {
+        drag.mode = 'dead';
+        return;
+      }
+      if (state.playing) stopAudio();
+      if (touchState.active) clearTouchReaction();
+      if (!beginCurl(dir, drag.y0, false)) { drag.mode = 'dead'; return; }
+      curl.mode = 'drag';
+      drag.mode = 'flip';
+      drag.dir = dir;
+      drag.lastX = x;
+      drag.lastT = now;
+      drag.vel = 0;
+      hideFlipHint();
+      try { pageArea.setPointerCapture(e.pointerId); } catch (err) {}
+    }
+
+    if (drag.mode === 'flip' && curl.active) {
+      var dt = now - drag.lastT;
+      if (dt > 0) {
+        var inst = drag.dir > 0 ? -(x - drag.lastX) / dt : (x - drag.lastX) / dt;
+        drag.vel = drag.vel * 0.6 + inst * 0.4;
+        drag.lastX = x;
+        drag.lastT = now;
+      }
+      var moved = drag.dir > 0 ? Math.max(0, drag.x0 - x) : Math.max(0, x - drag.x0);
+      var p = clampNum(moved / (curl.W || 1), 0, 1);
+      var slopeA = moved > 0 ? Math.atan2(-dy, moved) : 0;   /* 왼쪽/오른쪽으로 끌며 위로 올리면 + */
+      var tilt = curl.lead * (DRAG_TILT_BASE + DRAG_TILT_GROW * p) + 0.5 * clampNum(slopeA, -0.9, 0.9);
+      /* 기울기는 잡은 모서리 쪽으로만 — 반대로 기울면 접힘선이 모서리를 지나지 않고 화면을 가른다 */
+      curl.alpha = curl.lead > 0 ? clampNum(tilt, 0, 1.05) : clampNum(tilt, -1.05, 0);
+      var full = sMax(curl.alpha);
+      if (drag.dir > 0) curl.s = Math.min(moved, full);
+      else curl.s = Math.max(0, full - moved);
+      drawCurl();
+    }
+  }
+
+  function onPointerUp(e) {
+    if (!drag || e.pointerId !== drag.id) return;
+    var d = drag;
+
+    if (d.mode === 'flip' && curl.active) {
+      drag = null;
+      var dx = e.clientX - d.x0;
+      var moved = d.dir > 0 ? Math.max(0, -dx) : Math.max(0, dx);
+      var p = clampNum(moved / (curl.W || 1), 0, 1);
+      var commit = p >= COMMIT_RATIO || (d.vel > FLICK_VELOCITY && p > 0.03);
+      settleDragCurl(commit);
+      return;
+    }
+
+    drag = null;
+    if (d.mode === 'pending') {
+      /* 탭: 가장자리만 쪽 넘김, 가운데는 동물 터치북이면 톡 반응 */
+      var r = pageArea.getBoundingClientRect();
+      var fx = (e.clientX - r.left) / Math.max(1, r.width);
+      if (fx <= EDGE_ZONE) prevPage();
+      else if (fx >= 1 - EDGE_ZONE) nextPage();
+      else {
+        var td = PAGES[state.page];
+        if (td && td.altImg) triggerTouchReaction('manual');
+      }
+    }
+  }
+
+  function onPointerCancel(e) {
+    if (!drag || (e && e.pointerId !== undefined && e.pointerId !== drag.id)) return;
+    var d = drag;
+    drag = null;
+    if (d && d.mode === 'flip' && curl.active) settleDragCurl(false);
+  }
+
+  if (window.PointerEvent) {
+    pageArea.addEventListener('pointerdown', onPointerDown);
+    pageArea.addEventListener('pointermove', onPointerMove);
+    pageArea.addEventListener('pointerup', onPointerUp);
+    pageArea.addEventListener('pointercancel', onPointerCancel);
+  } else {
+    pageArea.addEventListener('touchstart', function (e) {
+      if (e.touches.length !== 1) return;
+      var t = e.touches[0];
+      onPointerDown({ pointerId: t.identifier, clientX: t.clientX, clientY: t.clientY, button: 0 });
+    }, { passive: true });
+    pageArea.addEventListener('touchmove', function (e) {
+      if (!drag || e.touches.length !== 1) return;
+      var t = e.touches[0];
+      onPointerMove({ pointerId: t.identifier, clientX: t.clientX, clientY: t.clientY });
+      if (drag && drag.mode === 'flip' && e.cancelable) e.preventDefault();
+    }, { passive: false });
+    pageArea.addEventListener('touchend', function (e) {
+      if (!e.changedTouches || !e.changedTouches.length) return;
+      var t = e.changedTouches[0];
+      onPointerUp({ pointerId: t.identifier, clientX: t.clientX, clientY: t.clientY });
+    }, { passive: true });
+    pageArea.addEventListener('touchcancel', function () {
+      onPointerCancel({ pointerId: drag ? drag.id : -1 });
+    }, { passive: true });
+  }
+
+  /* ---------- 처음 진입 힌트 ---------- */
+
+  function hideFlipHint() {
+    if (hintTimer) { clearTimeout(hintTimer); hintTimer = null; }
+    if (flipHint.hidden) return;
+    flipHint.classList.remove('on');
+    hintTimer = setTimeout(function () {
+      flipHint.hidden = true;
+      hintTimer = null;
+    }, 380);
+  }
+
+  function maybeShowFlipHint() {
+    if (hintDone) return;
+    try {
+      if (sessionStorage.getItem(HINT_KEY) === '1') { hintDone = true; return; }
+      sessionStorage.setItem(HINT_KEY, '1');
+    } catch (e) {}
+    hintDone = true;
+    if (hintTimer) { clearTimeout(hintTimer); hintTimer = null; }
+    flipHint.hidden = false;
+    flipHint.classList.remove('on');
+    requestAnimationFrame(function () {
+      requestAnimationFrame(function () { flipHint.classList.add('on'); });
+    });
+    hintTimer = setTimeout(function () {
+      flipHint.classList.remove('on');
+      hintTimer = setTimeout(function () {
+        flipHint.hidden = true;
+        hintTimer = null;
+      }, 380);
+    }, 3000);
+  }
+
+  /* ---------- 보기 전환 · 자동 듣기 ---------- */
+
+  function goTo(index, opts) {
+    opts = opts || {};
+    clearTouchReaction();
+    index = Math.max(0, Math.min(PAGES.length - 1, index));
+    if (!opts.keepMode) {
+      state.auto = false;
+      clearAutoTimers();
+      stopAudio();
+    }
+    if (curl.active) cancelCurl();
+    state.page = index;
+    ending.hidden = true;
+    render(index, opts.animate !== false);
+    if (opts.save !== false) savePage(index + 1);
+  }
+
+  function showEnding() {
+    state.auto = false;
+    clearAutoTimers();
+    clearTouchReaction();
+    stopAudio();
+    updatePlayUI();
+    updateAutoUI();
+    ending.hidden = false;
+  }
+
+  function startAuto() {
+    if (curl.active) {
+      if (curl.mode === 'drag') return;
+      commitCurl();
+    }
+    clearAutoTimers();
+    ending.hidden = true;
+    state.auto = true;
+    hideFlipHint();
+    updateAreaMetrics();
+    goTo(0, { keepMode: true, animate: true });
+    updateAutoUI();
+    playCurrent();
+  }
+
+  function stopAuto() {
+    state.auto = false;
+    clearAutoTimers();
+    clearTouchReaction();
+    /* 자동으로 넘어가던 종이가 손 안에서 멈추면 도착 쪽에서 멈춘다 */
+    if (curl.active && curl.mode !== 'drag') commitCurl();
+    stopAudio();
+    updateAutoUI();
+    updatePlayUI();
+  }
+
+  function toggleAuto() {
+    if (state.auto) stopAuto();
+    else startAuto();
+  }
+
+  function togglePlay() {
+    if (state.playing) {
+      state.auto = false;
+      clearAutoTimers();
+      stopAudio();
+      updateAutoUI();
+      updatePlayUI();
+      return;
+    }
+    if (curl.active) {
+      if (curl.mode === 'drag') return;
+      commitCurl();
+    }
+    state.auto = false;
+    clearAutoTimers();
+    updateAutoUI();
+    playCurrent();
+  }
+
+  function nextPage() {
+    if (readerView.hidden || !ending.hidden) return;
+    if (curl.active) return;
+    if (state.auto) stopAuto();
+    if (state.page >= PAGES.length - 1) { showEnding(); return; }
+    startFlipAnim(1);
+  }
+
+  function prevPage() {
+    if (readerView.hidden || !ending.hidden) return;
+    if (curl.active) return;
+    if (state.auto) stopAuto();
+    if (state.page <= 0) return;
+    startFlipAnim(-1);
+  }
+
+  function openShelf() {
+    state.auto = false;
+    clearAutoTimers();
+    clearTouchReaction();
+    cancelCurl();
+    stopAudio();
+    hideFlipHint();
+    updatePlayUI();
+    updateAutoUI();
+    ending.hidden = true;
+    showView('shelf');
+    updateTouchHint();
+    renderShelf();
+  }
+
+  function openBookById(id) {
+    var book = findBook(id);
+    if (!book) return;
+    clearTouchReaction();
+    currentBook = book;
+    PAGES = book.pages;
+    COVER_LABEL = book.coverLabel;
+    COVER_TITLE = book.title;
+    imgCache = {};          /* 책을 바꾸면 그림 캐시를 새로 시작 */
+    altImgCache = {};
+    pageCache = {};
+    dropMetrics();
+    coverOverlayLabel.textContent = COVER_LABEL;
+    coverOverlayTitle.textContent = COVER_TITLE;
+    endingText.textContent = book.endingText || '';
+    showView('reader');
+    var saved = readSaved(book.id, PAGES.length);
+    state.auto = false;
+    clearAutoTimers();
+    stopAudio();
+    goTo(saved !== null ? saved : 0, { animate: false, save: false });
+    updateAreaMetrics();
+    maybeShowFlipHint();
+  }
+
+  /* ---------- 소리 이벤트 ---------- */
+
+  voice.addEventListener('ended', function () {
+    if (!state.playing) return;
+    state.playing = false;
+    updatePlayUI();
+    updateAutoUI();
+    if (!state.auto) return;
+
+    var d = PAGES[state.page];
+    if (d && d.altImg) {
+      /* 동물 쪽: 내레이션 뒤 살짝 기다렸다가 자동으로 한 번 톡 반응(_b + 말풍선 + 소리)을 보여 준다.
+         동물 소리가 끝나면(onSoundDone) HOLD_MS → Page Curl → GAP_MS → 다음 쪽 낭독 */
+      clearAutoTimers();
+      autoTimer(function () {
+        if (!state.auto) return;
+        if (!triggerTouchReaction('auto')) return;
+        autoTimer(function () { if (soundPlaying) onSoundDone(); }, SOUND_TIMEOUT_MS);
+      }, AUTO_TOUCH_DELAY_MS);
+    } else if (state.page < PAGES.length - 1) {
+      /* 한 쪽을 다 읽음 → 그림 감상(HOLD) → 책장 넘김(FLIP) → 숨 고르기(GAP) → 다음 쪽 낭독 */
+      clearAutoTimers();
+      autoTimer(function () {
+        if (!state.auto) return;
+        var started = startFlipAnim(1, function () {
+          if (!state.auto) return;
+          autoTimer(function () {
+            if (!state.auto) return;
+            playCurrent();
+          }, GAP_MS);
+        });
+        if (!started) showEnding();
+      }, HOLD_MS);
+    } else {
+      /* 마지막 쪽: 잠시 머문 뒤 완료 안내 */
+      clearAutoTimers();
+      autoTimer(function () {
+        if (!state.auto) return;
+        showEnding();
+      }, END_MS);
+    }
+  });
+
+  soundAudio.addEventListener('ended', onSoundDone);
+  soundAudio.addEventListener('error', function () { if (soundPlaying) onSoundDone(); });
+
+  voice.addEventListener('error', function () {
+    if (!state.playing) return;
+    state.playing = false;
+    state.auto = false;
+    clearAutoTimers();
+    updatePlayUI();
+    updateAutoUI();
+    toast('소리를 재생할 수 없어요. 다시 눌러 주세요.');
+  });
+
+  /* 화면 아무 곳이나 눌러도 듣기 정지 (버튼은 각자 처리) */
+  function onStagePointerDown(e) {
+    if (readerView.hidden || !ending.hidden) return;
+    var t = e.target;
+    if (t && t.closest && t.closest('button')) return;
+    if (state.auto) stopAuto();
+  }
+  if (window.PointerEvent) stage.addEventListener('pointerdown', onStagePointerDown);
+  else stage.addEventListener('touchstart', onStagePointerDown, { passive: true });
+
+  document.addEventListener('keydown', function (e) {
+    if (readerView.hidden || !ending.hidden) return;
+    if (e.metaKey || e.ctrlKey || e.altKey) return;
+    if (e.key === 'ArrowRight') { e.preventDefault(); nextPage(); }
+    else if (e.key === 'ArrowLeft') { e.preventDefault(); prevPage(); }
+    else if (e.key === 'Escape') openShelf();
+  });
+
+  window.addEventListener('resize', function () { updateAreaMetrics(); scheduleShelfRelayout(); });
+  window.addEventListener('orientationchange', function () { setTimeout(function () { updateAreaMetrics(); scheduleShelfRelayout(); }, 120); });
+
+  var shelfRelayoutTimer = null;
+  function scheduleShelfRelayout() {
+    if (shelfView.hidden) return;
+    if (shelfRelayoutTimer) clearTimeout(shelfRelayoutTimer);
+    shelfRelayoutTimer = setTimeout(function () {
+      shelfRelayoutTimer = null;
+      if (!shelfView.hidden) renderShelf();
+    }, 120);
+  }
+
+  /* 웹폰트가 뒤늦게 준비되면 캔버스 비트맵을 새로 그린다 */
+  try {
+    if (document.fonts && document.fonts.ready && document.fonts.ready.then) {
+      document.fonts.ready.then(function () { dropPageBitmaps(); });
+    }
+  } catch (e) {}
+
+  btnShelf.addEventListener('click', openShelf);
+  btnPlay.addEventListener('click', togglePlay);
+  btnAuto.addEventListener('click', toggleAuto);
+  btnRestart.addEventListener('click', function () {
+    ending.hidden = true;
+    goTo(0);
+  });
+  btnEndShelf.addEventListener('click', openShelf);
+  btnEndListen.addEventListener('click', startAuto);
+
+  /* 처음 열 때: 책장이 먼저 보이고, 책을 누르면 그 책의 마지막 읽은 쪽에서 이어 본다 */
+  (function init() {
+    showView('shelf');
+    state.page = 0;
+    renderShelf();
+  })();
+})();
+</script>
+<script id="splashJs">
+/* 첫 화면 표지와 앱 캐시(Service Worker) — 책 읽기 기능과는 따로 도는 작은 스크립트 */
+(function () {
+  'use strict';
+  var KEY = 'doyunClassics.splashSeen';
+  var splash = document.getElementById('splash');
+  var root = document.documentElement;
+
+  function hideSplash() {
+    if (!splash || splash.hidden || splash.getAttribute('data-hiding') === '1') return;
+    splash.setAttribute('data-hiding', '1');
+    try { sessionStorage.setItem(KEY, '1'); } catch (e) {}
+    splash.classList.add('is-hiding');
+    root.classList.add('splash-done');
+    setTimeout(function () { splash.hidden = true; }, 520);
+  }
+
+  if (splash) {
+    var seen = false;
+    try { seen = sessionStorage.getItem(KEY) === '1'; } catch (e) {}
+    if (seen) {
+      splash.hidden = true;
+    } else {
+      splash.hidden = false;
+      var timer = setTimeout(hideSplash, 1400);
+      splash.addEventListener('click', function () {
+        clearTimeout(timer);
+        hideSplash();
+      });
+      document.addEventListener('keydown', function onKey(e) {
+        if (e.key === 'Enter' || e.key === ' ' || e.key === 'Escape') {
+          clearTimeout(timer);
+          hideSplash();
+          document.removeEventListener('keydown', onKey);
+        }
+      });
+    }
+  }
+
+  /* 오프라인에서도 책장이 열리도록 앱 껍데기를 앱 캐시에 담아 둔다 */
+  if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost' || location.hostname === '127.0.0.1')) {
+    window.addEventListener('load', function () {
+      navigator.serviceWorker.register('./sw.js').catch(function () {});
+    });
+  }
+})();
+</script>
+</body>
+</html>
