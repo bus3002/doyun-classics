@@ -3,7 +3,7 @@
    그림·오디오는 한 번 본 것은 캐시에서 먼저 꺼낸다.
    주의: 이 사이트의 캐시는 'doyun-classics-'로 시작하는 것만 건드린다.
    같은 host(bus3002.github.io)의 다른 책장(doyun-books-*, doyun-songs-*) 캐시는 절대 지우지 않는다. */
-var CACHE = 'doyun-classics-v2';
+var CACHE = 'doyun-classics-v3';
 var CORE = ['./', './index.html', './manifest.json', './icon-180.png', './icon-192.png', './icon-512.png'];
 
 self.addEventListener('install', function (event) {
